@@ -1,9 +1,22 @@
 import P from './practice.js';
 import E from './engine.js';
 const encoder=new TextEncoder();
-const sha=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(text)))].map(n=>n.toString(16).padStart(2,'0')).join('');
+const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+const sha=text=>digest(encoder.encode(text));
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+async function verifyPracticeAudio(url,text){
+  const options={headers:{'Cache-Control':'no-cache'},redirect:'error'};
+  const manifestResponse=await fetch(new URL('/audio-manifest.json',url),options);
+  if(!manifestResponse.ok)fail(503,'Canonical audio manifest unavailable');
+  const manifest=await manifestResponse.json();
+  const clip=manifest?.clips&&Object.hasOwn(manifest.clips,text)?manifest.clips[text]:null;
+  if(!clip||!/^audio\/[a-f\d]{24}\.mp3$/.test(clip.file)||!(/^[a-f\d]{64}$/.test(clip.sha256))||
+    !Number.isFinite(clip.duration)||clip.duration<0.3||clip.duration>60)fail(400,'Audio asset not verified');
+  const audioResponse=await fetch(new URL('/'+clip.file,url),options);
+  if(!audioResponse.ok||!/^audio\/mpeg\b/i.test(audioResponse.headers.get('Content-Type')||'')||
+    await digest(await audioResponse.arrayBuffer())!==clip.sha256)fail(503,'Canonical audio asset mismatch');
+}
 export async function handlePractice(request,env){
   try{
     if(!env.LEARNING_DB||!env.LEARNING_ADMIN_TOKEN)fail(503,'Not configured');
@@ -114,7 +127,9 @@ export async function handlePractice(request,env){
         typeof q.explanation!=='string'||!q.explanation.trim()||!q.references.some(r=>r.kind==='practice'))fail(400,'Reviewed references required');
       const allowed=['id','pointId','reviewUnit','type','prompt','options','answer','explanation','passage','audioText','source','references','practiceFor','baseQuestionId','baseFingerprint','learningTargetId'];
       if(Object.keys(q).some(k=>!allowed.includes(k)))fail(400,'Unexpected private metadata');
-      if(q.type==='listening'&&!bank.questions.some(x=>x.audioText===q.audioText))fail(400,'Audio asset not verified');
+      if(q.type==='listening'&&!bank.questions.some(x=>x.type==='listening'&&x.audioText===q.audioText)){
+        await verifyPracticeAudio(url,q.audioText);
+      }
       const content=JSON.stringify([q.baseQuestionId,q.type,q.prompt,q.passage||null,q.audioText||null,q.options,q.answer]);
       const id='practice-'+(await sha(content)).slice(0,24);
       if(q.id!==id||bundle.bank.questions.some(x=>x.id===id)||entries.some(x=>x.q.id===id)||

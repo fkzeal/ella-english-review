@@ -325,3 +325,39 @@ test('private publication preserves state, distributes only to learner, retries 
     assert.equal((await h.db.prepare('SELECT COUNT(*) AS n FROM account_practice_questions').first()).n,2);
   }finally{global.fetch=realFetch;await h.mf.dispose();}
 });
+test('listening variants can publish a verified production-only clip without changing the shared bank',async()=>{
+  const h=await serverHarness(),realFetch=global.fetch,{createHash}=require('node:crypto'),P=require('../practice');
+  const sha=x=>createHash('sha256').update(x).digest('hex');
+  const base=bank.questions.find(q=>q.id==='l2-02-q31');
+  const audioText='Do you go shopping? No, I go skiing.',asset='audio/'+('a'.repeat(24))+'.mp3',bytes=Buffer.from('fixture asset');
+  let manifest={},audio=bytes;
+  global.fetch=async url=>{
+    if(url.pathname==='/question-bank.json')return Response.json(bank);
+    if(url.pathname==='/audio-manifest.json')return Response.json({clips:manifest});
+    assert.equal(url.pathname,'/'+asset);
+    return new Response(audio,{headers:{'Content-Type':'audio/mpeg'}});
+  };
+  try{
+    const auth=await h.login(),bundle=await normalized(),admin={token:h.secret};
+    answer(bundle,base.id,(base.answer+1)%base.options.length);
+    assert.equal((await h.call('accounts/state',{operationId:crypto.randomUUID(),revision:0,bundle,migrate:true},auth)).status,200);
+    const q={...copy(base),baseQuestionId:base.id,baseFingerprint:sha(P.identity(base)),practiceFor:'ella',learningTargetId:'skiing',
+      audioText,prompt:'听完整对话，选出实际活动。',references:[...base.references.filter(r=>r.kind!=='practice'),
+        {kind:'practice',text:audioText,source:'原创对话'}]};
+    q.id='practice-'+sha(JSON.stringify([base.id,q.type,q.prompt,null,q.audioText,q.options,q.answer])).slice(0,24);
+    const payload={accountId:'ella',runId:crypto.randomUUID(),expectedRevision:1,expectedVariantRevision:0,publicBank:bank,
+      reviewed:true,questions:[q],variantFamilies:[{questionId:q.id,variantFamily:'dialogue-contrast-action'}]};
+    const publish=()=>h.call('admin/practice/publish',payload,admin);
+    assert.equal((await publish()).status,400);
+    manifest[audioText]={file:'https://example.test/clip.mp3',duration:3,sha256:sha(bytes)};
+    assert.equal((await publish()).status,400);
+    manifest[audioText].file=asset;audio=Buffer.from('corrupted');
+    assert.equal((await publish()).status,503);
+    audio=bytes;
+    assert.equal((await publish()).status,200);
+    const synced=(await h.call('accounts/state',null,auth)).data.bundle;
+    assert.deepEqual(synced.state,bundle.state);
+    assert.equal(synced.bank.questions.find(x=>x.id===q.id).audioText,audioText);
+    assert(!bank.questions.some(x=>x.audioText===audioText));
+  }finally{global.fetch=realFetch;await h.mf.dispose();}
+});

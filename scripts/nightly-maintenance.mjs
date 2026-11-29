@@ -17,6 +17,15 @@ const base='https://ella-english-review.pages.dev',sha=x=>createHash('sha256').u
 const journalFile=path.join(boot,'maintenance.private.json');
 process.umask(0o077);
 function write(file,value){fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});fs.writeFileSync(file,JSON.stringify(value,null,2),{mode:0o600});}
+function savedPayload(journal,name){
+  const local=path.join(boot,name+'.private.json'),archived=path.join(state,'operations',journal.runId+'-'+name+'.private.json');
+  if(!fs.existsSync(local)&&fs.existsSync(archived))fs.copyFileSync(archived,local,fs.constants.COPYFILE_EXCL);
+  return {local,archived};
+}
+function archivePayload(local,archived){
+  if(!fs.existsSync(archived))fs.copyFileSync(local,archived,fs.constants.COPYFILE_EXCL);
+  if(!fs.readFileSync(local).equals(fs.readFileSync(archived)))throw new Error('Saved payload changed; preserve the exact original');
+}
 function run(args,timeout=180000){
   const r=spawnSync(args[0],args.slice(1),{cwd:root,env:process.env,encoding:'utf8',maxBuffer:2000000,timeout});
   if(r.status!==0){
@@ -76,7 +85,7 @@ async function main(){
   }
   if(command==='publish-private'){
     // Resume the identical saved payload after a lost response; never regenerate it.
-    const payloadFile=path.join(boot,'publication-payload.private.json');
+    const {local:payloadFile,archived}=savedPayload(journal,'publication-payload');
     if(!fs.existsSync(payloadFile)){
       const {source:src,bank,selection}=await source(),input=JSON.parse(fs.readFileSync(file));
       if(input.reviewed!==true)throw new Error('Content review required');
@@ -92,8 +101,10 @@ async function main(){
       });
       write(payloadFile,{accountId:'ella',runId:journal.runId,expectedRevision:src.revision,expectedVariantRevision:src.variantRevision||0,
         publicBank:bank,reviewed:true,questions,variantFamilies:families});
-      journal.beforeStateHash=sha(JSON.stringify(src.bundle.state));await checkpoint(journal);
+      journal.beforeStateHash=sha(JSON.stringify(src.bundle.state));
     }
+    if(!journal.beforeStateHash)throw new Error('Missing pre-publication state evidence');
+    archivePayload(payloadFile,archived);await checkpoint(journal);
     journal.publication=await privateApi('publish',JSON.parse(fs.readFileSync(payloadFile)));
     journal.privateVerification=await verifyPrivate(journal);
     const after=await privateApi('source?accountId=ella');
@@ -102,13 +113,15 @@ async function main(){
     console.log(JSON.stringify({published:journal.publication.count,verified:true,statePreserved:true}));return;
   }
   if(command==='review-families'){
-    const payloadFile=path.join(boot,'family-review-payload.private.json');
+    const {local:payloadFile,archived}=savedPayload(journal,'family-review-payload');
     if(!fs.existsSync(payloadFile)){
       const {source:src,bank}=await source(),input=JSON.parse(fs.readFileSync(file));
       if(input.reviewed!==true)throw new Error('Family review required');
       write(payloadFile,{accountId:'ella',expectedRevision:src.revision,expectedVariantRevision:src.variantRevision||0,publicBank:bank,reviewed:true,reviews:input.reviews});
-      journal.familyBeforeStateHash=sha(JSON.stringify(src.bundle.state));await checkpoint(journal);
+      journal.familyBeforeStateHash=sha(JSON.stringify(src.bundle.state));
     }
+    if(!journal.familyBeforeStateHash)throw new Error('Missing pre-review state evidence');
+    archivePayload(payloadFile,archived);await checkpoint(journal);
     const payload=JSON.parse(fs.readFileSync(payloadFile)),before=await privateApi('source?accountId=ella');
     const contains=src=>payload.reviews.every(r=>src.variantReviews?.some(x=>x.questionId===r.questionId&&x.fingerprint===r.fingerprint&&x.variantFamily===r.variantFamily&&x.status===r.status&&x.note===r.note));
     if(!contains(before))await privateApi('variants',payload);

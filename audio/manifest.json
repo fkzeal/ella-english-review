@@ -177,6 +177,11 @@
       "file": "audio/ff6e5255a9c20cbec374d160.mp3",
       "duration": 5.16,
       "sha256": "d91c583abefa797dfe287f5a9f25fe4aba439c3a024269a7ed38b596113ba959"
+    },
+    "Do you go skating in winter? No, I go skiing with my aunt.": {
+      "file": "audio/8c165827d27d5f56765238a8.mp3",
+      "duration": 4.344,
+      "sha256": "83c3558660059e5068f5a9a7bdfa73757f2c8b346a4b0cb1222349a47ba92df4"
     }
   }
 }
