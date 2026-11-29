@@ -5,17 +5,25 @@ const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256
 const sha=text=>digest(encoder.encode(text));
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
-async function verifyPracticeAudio(url,text){
-  const options={headers:{'Cache-Control':'no-cache'},redirect:'error'};
-  const manifestResponse=await fetch(new URL('/audio-manifest.json',url),options);
+async function verifyPracticeAudio(url,text,assets){
+  const options={headers:{'Cache-Control':'no-cache'},redirect:'manual'};
+  const readAsset=pathname=>assets?.fetch?assets.fetch(new Request(new URL(pathname,url),options)):fetch(new URL(pathname,url),options);
+  let manifestResponse,manifest;
+  try{
+    manifestResponse=await readAsset('/audio-manifest.json');
+    if(manifestResponse.ok)manifest=await manifestResponse.json();
+  }catch{fail(503,'Canonical audio manifest unreadable');}
   if(!manifestResponse.ok)fail(503,'Canonical audio manifest unavailable');
-  const manifest=await manifestResponse.json();
   const clip=manifest?.clips&&Object.hasOwn(manifest.clips,text)?manifest.clips[text]:null;
   if(!clip||!/^audio\/[a-f\d]{24}\.mp3$/.test(clip.file)||!(/^[a-f\d]{64}$/.test(clip.sha256))||
     !Number.isFinite(clip.duration)||clip.duration<0.3||clip.duration>60)fail(400,'Audio asset not verified');
-  const audioResponse=await fetch(new URL('/'+clip.file,url),options);
+  let audioResponse,checksum;
+  try{
+    audioResponse=await readAsset('/'+clip.file);
+    if(audioResponse.ok)checksum=await digest(await audioResponse.arrayBuffer());
+  }catch{fail(503,'Canonical audio asset unreadable');}
   if(!audioResponse.ok||!/^audio\/mpeg\b/i.test(audioResponse.headers.get('Content-Type')||'')||
-    await digest(await audioResponse.arrayBuffer())!==clip.sha256)fail(503,'Canonical audio asset mismatch');
+    checksum!==clip.sha256)fail(503,'Canonical audio asset mismatch');
 }
 export async function handlePractice(request,env){
   try{
@@ -128,7 +136,7 @@ export async function handlePractice(request,env){
       const allowed=['id','pointId','reviewUnit','type','prompt','options','answer','explanation','passage','audioText','source','references','practiceFor','baseQuestionId','baseFingerprint','learningTargetId'];
       if(Object.keys(q).some(k=>!allowed.includes(k)))fail(400,'Unexpected private metadata');
       if(q.type==='listening'&&!bank.questions.some(x=>x.type==='listening'&&x.audioText===q.audioText)){
-        await verifyPracticeAudio(url,q.audioText);
+        await verifyPracticeAudio(url,q.audioText,env.ASSETS);
       }
       const content=JSON.stringify([q.baseQuestionId,q.type,q.prompt,q.passage||null,q.audioText||null,q.options,q.answer]);
       const id='practice-'+(await sha(content)).slice(0,24);

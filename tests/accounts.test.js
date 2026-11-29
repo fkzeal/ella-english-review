@@ -43,7 +43,7 @@ test('merged schedules retain both devices mistakes and cannot mark a missed uni
   const merged=S.merge(base,left,right,'2026-11-21'),unit=merged.state.units[E.unitKey(q)];
   assert.equal(merged.state.history.length,2);assert.equal(unit.stage,0);assert.equal(unit.due,'2026-11-22');assert.equal(unit.errors,1);
 });
-async function serverHarness(){
+async function serverHarness(assets){
   const {handle,digest,questionIdentity}=await import('../learning-server.mjs');
   const {accountSeeds,accountCode}=await import('../account-server.mjs');
   const mf=new Miniflare(convertV4MiniflareOptions({name:'accounts',modules:true,script:'export default {fetch(){return new Response("ok")}}',d1Databases:['LEARNING_DB']}));
@@ -55,7 +55,7 @@ async function serverHarness(){
   await migrate();
   await db.batch(await Promise.all(bank.questions.map(async q=>db.prepare('INSERT INTO questions VALUES(?,?,?,?)').bind(await digest(questionIdentity(q)),q.id,bank.revision,JSON.stringify(q)))));
   for(const a of await accountSeeds(secret))await db.prepare('INSERT INTO accounts(id,name,kind,code_hash) VALUES(?,?,?,?)').bind(a.id,a.name,a.kind,a.codeHash).run();
-  const base='https://ella-english-review.pages.dev',env={LEARNING_DB:db,LEARNING_ADMIN_TOKEN:secret};
+  const base='https://ella-english-review.pages.dev',env={LEARNING_DB:db,LEARNING_ADMIN_TOKEN:secret,ASSETS:assets};
   async function call(path,data,auth,origin=base){
     const r=await handle(new Request(base+'/api/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',Origin:origin,
       ...(auth?{Authorization:'Bearer '+auth.token,'X-Device-Id':auth.deviceId}:{})},...(data?{body:JSON.stringify(data)}:{})}),env);
@@ -326,16 +326,22 @@ test('private publication preserves state, distributes only to learner, retries 
   }finally{global.fetch=realFetch;await h.mf.dispose();}
 });
 test('listening variants can publish a verified production-only clip without changing the shared bank',async()=>{
-  const h=await serverHarness(),realFetch=global.fetch,{createHash}=require('node:crypto'),P=require('../practice');
+  const realFetch=global.fetch,{createHash}=require('node:crypto'),P=require('../practice');
   const sha=x=>createHash('sha256').update(x).digest('hex');
   const base=bank.questions.find(q=>q.id==='l2-02-q31');
   const audioText='Do you go shopping? No, I go skiing.',asset='audio/'+('a'.repeat(24))+'.mp3',bytes=Buffer.from('fixture asset');
   let manifest={},audio=bytes;
-  global.fetch=async url=>{
-    if(url.pathname==='/question-bank.json')return Response.json(bank);
+  const h=await serverHarness({fetch:async request=>{
+    const url=new URL(request.url);
+    assert.equal(url.origin,'https://ella-english-review.pages.dev');
+    assert.equal(request.redirect,'manual');
     if(url.pathname==='/audio-manifest.json')return Response.json({clips:manifest});
     assert.equal(url.pathname,'/'+asset);
     return new Response(audio,{headers:{'Content-Type':'audio/mpeg'}});
+  }});
+  global.fetch=async url=>{
+    assert.equal(url.pathname,'/question-bank.json');
+    return Response.json(bank);
   };
   try{
     const auth=await h.login(),bundle=await normalized(),admin={token:h.secret};
