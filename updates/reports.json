@@ -2,6 +2,187 @@
   "version": 1,
   "reports": [
     {
+      "runId": "7797e20a-ca05-4ec6-8679-2ba200015567",
+      "date": "2026-11-29",
+      "createdAt": "2026-11-29T14:35:22.862Z",
+      "status": "partial",
+      "summary": "本轮全量核查固定素材与共享反馈。共享题库保持 r17、390 题，新增主要目标 0；3 道已发布原创变式统一展示。新听辨录音经原站部署并逐字节回读。《Animal Tongues》第 7 页仍待清晰原图，因此维护记为部分完成。",
+      "bankRevision": 17,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "全量扫描文档修订 75，共 151 张；150 张已发布原图校验一致，1 张历史重复图，未发现新图、晚到图或补页。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "共享题库、已有题号、课程学习日期和批次保持；本轮新增或启用主要目标 I=0。定向变式不计入共享题数。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "全量读取 4 条反馈，其中 3 条为验证记录。余下 1 条的现有摘录与当前答案一致，待补第 7 页原图后复核；仍维持原处理状态。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "新增 1 段原创对话录音，原有 34 段保留。更新音频清单、生成脚本、practice-server.mjs 与 nightly-maintenance.mjs，校验生产 MP3 的 SHA-256，保存精确重试请求；题目包白名单、目标与能力归属、评价身份兼容。179 项测试通过。录音提交 4031598 / Actions 46274343973；发布校验修正 0bd73fc / Actions 46274939356。"
+        },
+        "derivatives": {
+          "value": "3",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [
+        {
+          "id": "practice-37487e971de28612d9fbab66",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "I Count 100 Things",
+          "target": "a / an 根据后面词语的首音选择",
+          "reviewUnit": "grammar-an-igloo",
+          "type": "cloze",
+          "prompt": "依次选出两个冠词：I drew ___ small igloo and ___ enormous igloo.",
+          "options": [
+            "a / a",
+            "an / a",
+            "a / an",
+            "an / an"
+          ],
+          "answer": 2,
+          "explanation": "第一空后紧接 small，首音 /s/ 是辅音，用 a；第二空后紧接 enormous，开头是元音，用 an。两处名词都是 igloo，但冠词要看它后面紧接的词的首音。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "I can make an igloo!",
+              "source": "I Count 100 Things · 第9页"
+            },
+            {
+              "kind": "practice",
+              "text": "I drew a small igloo and an enormous igloo.",
+              "source": "原创短句 · 冠词和形容词"
+            }
+          ]
+        },
+        {
+          "id": "practice-1dc7780a84c9f352588463ef",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Why Does an Octopus Need Eight Arms?",
+          "target": "根据故事找到每条手臂对应的用途",
+          "reviewUnit": "read-purpose-first",
+          "type": "reading",
+          "prompt": "Which note explains what the first arm does?",
+          "options": [
+            "It helps her fix her hair.",
+            "It helps her clean her teeth.",
+            "It helps her put away her toothbrush."
+          ],
+          "answer": 1,
+          "explanation": "先定位 first arm，再根据 moves a toothbrush over her teeth 判断用途：用牙刷刷牙就是 clean her teeth。梳头是第二条手臂做的，短文没有说她收起牙刷。",
+          "passage": "At bedtime, the octopus uses two arms. With the first arm, she moves a toothbrush over her teeth. With the second, she runs a comb through her hair.",
+          "references": [
+            {
+              "kind": "original",
+              "text": "The first arm is for brushing her teeth.\nThe second arm is for combing her hair.",
+              "source": "Why Does an Octopus Need Eight Arms? · 第4–5页"
+            },
+            {
+              "kind": "practice",
+              "text": "At bedtime, the octopus uses two arms. With the first arm, she moves a toothbrush over her teeth. With the second, she runs a comb through her hair.",
+              "source": "原创阅读 · 根据动作线索辨认用途"
+            }
+          ]
+        },
+        {
+          "id": "practice-7dc77b241e0bf00b5fe6b361",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Rules",
+          "target": "go skiing：去滑雪",
+          "reviewUnit": "listen-skiing",
+          "type": "listening",
+          "prompt": "听完整段问答：回答的人冬天实际去做什么？",
+          "options": [
+            "去滑冰",
+            "去滑雪",
+            "去玩滑板"
+          ],
+          "answer": 1,
+          "explanation": "问句里有 go skating（去滑冰），但回答用 No 否定了它。回答者说 I go skiing，所以实际去滑雪。",
+          "audioText": "Do you go skating in winter? No, I go skiing with my aunt.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "go skating\ngo skiing",
+              "source": "Rules · 素材图10 · 已核对课件词句"
+            },
+            {
+              "kind": "practice",
+              "text": "Do you go skating in winter? No, I go skiing with my aunt.",
+              "source": "原创朗读稿 · 区分问句和回答中的活动"
+            }
+          ]
+        }
+      ],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，按原反馈继续核查。",
+        "决策另有待补原题依据 2、额度等待 0、来源不符合 5；不把未测目标当作生成依据。有效来源未观察到当日首次检查，不等于确认整日为零。七日平均 C/I、复测积压 R 与稳定掌握缺完整证据，仍为未知。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 3,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 3,
+        "reuse": 3,
+        "recovered": 10,
+        "needsExplanation": 3,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 50,
+          "remainingU": 50,
+          "C": 0,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-11-29",
+              "count": null
+            },
+            {
+              "date": "2026-11-28",
+              "count": 7
+            },
+            {
+              "date": "2026-11-27",
+              "count": null
+            },
+            {
+              "date": "2026-11-26",
+              "count": null
+            },
+            {
+              "date": "2026-11-25",
+              "count": null
+            },
+            {
+              "date": "2026-11-24",
+              "count": 22
+            },
+            {
+              "date": "2026-11-23",
+              "count": null
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      }
+    },
+    {
       "runId": "6fb75e42-82dc-497f-9633-0d54781a7e8c",
       "date": "2026-11-28",
       "createdAt": "2026-11-28T14:37:31.789Z",
