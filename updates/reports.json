@@ -2,6 +2,95 @@
   "version": 1,
   "reports": [
     {
+      "runId": "44ae347c-9a4b-48a3-b9f0-b30ab4888281",
+      "date": "2026-11-30",
+      "createdAt": "2026-11-30T14:52:32.363Z",
+      "status": "partial",
+      "summary": "本轮完整扫描固定素材与共享反馈，复核定向练习的真实来源和题族供给。共享题库保持 r17、390 题；没有新增素材、共享题、主要目标或定向变式。《Animal Tongues》第 7 页仍缺清晰原图，因此本轮为部分完成。",
+      "bankRevision": 17,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "固定文档修订 75：扫描 151 张，150 张已发布原图哈希一致、1 张为历史重复图。没有新图、晚到图或补页；沿用已发布课程归属和素材编号。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "没有新增或启用主要目标（I=0）。既有共享题、课程学习日期和批次保持；变式和主要目标分开统计。可练范围开始时及当前均有 50 个目标未初筛；当日无可核验日期记录，实际首次检查 C 未知。最近七日证据不完整，无法可靠比较平均 C/I；复测积压 R 和稳定掌握未知。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "完整读取 4 条反馈，3 条为验证记录；其余 1 条现有答案与第 7 页摘录相符，继续等待清晰原图复核，维持原处理状态。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "本轮仅更新维护报告。题目白名单、评价身份、目标与能力单元以及包外题族目录保持兼容。复核 21 项决策：复用 5、暂停 10、待讲解 4、冷却 0、待题族核验 0、待原题或素材核验 2、额度等待 0；来源条件不合格 5 条。179 项回归通过；生产题库、清单和 35 段音频的摘要一致。"
+        },
+        "derivatives": {
+          "value": "0",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，核对反馈涉及的题目。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 0,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 0,
+        "reuse": 5,
+        "recovered": 10,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 50,
+          "remainingU": 50,
+          "C": 0,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-11-30",
+              "count": null
+            },
+            {
+              "date": "2026-11-29",
+              "count": null
+            },
+            {
+              "date": "2026-11-28",
+              "count": 7
+            },
+            {
+              "date": "2026-11-27",
+              "count": null
+            },
+            {
+              "date": "2026-11-26",
+              "count": null
+            },
+            {
+              "date": "2026-11-25",
+              "count": null
+            },
+            {
+              "date": "2026-11-24",
+              "count": 22
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      }
+    },
+    {
       "runId": "7797e20a-ca05-4ec6-8679-2ba200015567",
       "date": "2026-11-29",
       "createdAt": "2026-11-29T14:35:22.862Z",
