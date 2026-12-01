@@ -38,9 +38,10 @@ function renderReport(){
   }
   if(current.generationSummary){
     const g=current.generationSummary,c=g.coverage,metric=el('div',undefined,'metric');
+    const observedToday=c.sevenDayC?.find(row=>row.date===current.date)?.count;
     metric.append(el('h3','按需巩固'),el('strong',`${g.generated} 题`),
       el('p',`复用 ${g.reuse}；暂停扩题 ${g.recovered}；待讲解 ${g.needsExplanation}；冷却 ${g.cooldown}；待核验题族 ${g.needsFamilyReview}。`),
-      el('p',`已学且可练范围：今日开始未初筛 ${c.U}，今日首次检查 ${c.C}，目前未初筛 ${c.remainingU}。复测积压、稳定掌握和七日目标增长暂无可靠数据。`));overview.append(metric);
+      el('p',`已学且可练范围：按现有记录，今日开始未初筛 ${c.U??'未知'}，今日可核验的首次检查 ${observedToday??'未知'}，目前未初筛 ${c.remainingU??'未知'}。复测积压、稳定掌握和七日目标增长暂无可靠数据。`));overview.append(metric);
   }
   document.querySelector('#updated-at').textContent=`记录于 ${new Date(current.createdAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}`;
   const todos=document.querySelector('#todos');todos.replaceChildren(...current.todos.map(t=>el('li',t)));
