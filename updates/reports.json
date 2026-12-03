@@ -2,6 +2,3135 @@
   "version": 1,
   "reports": [
     {
+      "runId": "1fe3ff3c-2fd6-4261-bc26-0121a44b4adb",
+      "date": "2026-12-03",
+      "createdAt": "2026-12-03T14:44:46.293Z",
+      "status": "partial",
+      "summary": "共享题库 r18 已上线：新增两本 RAZ Level D 读本、一张 Scholastic 阅读卡和三组 KET 词汇，共 61 个主要目标、104 道共享题。原有读本重拍已去重。本轮无符合条件的新增衍生题；《Animal Tongues》第 7 页反馈仍待清晰原图。",
+      "bankRevision": 18,
+      "sections": {
+        "materials": {
+          "value": "43",
+          "note": "全量扫描固定文档修订 81 的 246 个图片块。新增上传 95 个，其中 52 个为已建库读本的同页素材，7 个字节相同、45 个重拍内容相同；复用四本旧书。接入 43 张：My New City（正文第 3–12 页）、My New School（正文第 3–12 页）、Penguins（Scholastic Level 3 Card 9 正反面）及三组 KET 词汇（颜色与厨房、色调与家中物品、房间与陈设）。归档日未作为确认学习日，使用既有默认学习日期规则。"
+        },
+        "questions": {
+          "value": "104",
+          "note": "新增知识目标 I=61：18 个阅读目标、43 个 KET 词义目标。词汇共 44 个不同表达，light 跨组去重，flat 与 apartment 合为一个住房义目标；每个词义目标有词义题和语境题各一。原目标新增衍生题 0。发布前可练范围已核验日初未初筛 U=50；当天首次检查 C 缺完整日期证据，记为未知。七日证据不足以比较平均 C/I 或推算下一日未初筛数；复测积压 R 和稳定掌握未知。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "全量检查 4 条反馈，其中 3 条为验证记录。其余 1 条对照现有题目与已核对摘录，未发现答案冲突；仍缺《Animal Tongues》第 7 页清晰原图，保留该反馈状态。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "复用 5、暂停扩题 10、待讲解 4、待原题或素材核验 2；冷却 0、待题族核验 0、日额度等待 0、目标额度等待 0，来源不合格排除 5 条。目标与能力分别核验，题族绑定评价指纹。公开变更为题库与本报告，原有题号、接口和音频清单保持兼容；生产回读 35 段 MP3 校验通过。"
+        },
+        "derivatives": {
+          "value": "0",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [
+        {
+          "id": "raz-d-my-new-city-q01",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New City",
+          "target": "住处高低的变化",
+          "reviewUnit": "home-height",
+          "type": "reading",
+          "prompt": "How did the narrator's home change?",
+          "options": [
+            "From high up to down low",
+            "From down low to high up",
+            "It stayed high up."
+          ],
+          "answer": 0,
+          "explanation": "used to 指过去，now 指现在；原来住得高，现在住得低。",
+          "passage": "I used to live high up.\nNow I live down low.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I used to live high up.\nNow I live down low.",
+              "source": "《My New City》4、8 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "How did the narrator's home change?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-city-q02",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New City",
+          "target": "步行习惯中的相同点和不同点",
+          "reviewUnit": "walking",
+          "type": "reading",
+          "prompt": "What stays the same even though the places change?",
+          "options": [
+            "The narrator walks to stores in both cities.",
+            "The narrator walks.",
+            "The narrator walks to parks in both cities."
+          ],
+          "answer": 1,
+          "explanation": "两地都步行，但以前去商店，现在去公园。",
+          "passage": "I used to walk to stores.\nNow I walk to parks.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I used to walk to stores.\nNow I walk to parks.",
+              "source": "《My New City》5、9 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "What stays the same even though the places change?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-city-q03",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New City",
+          "target": "交通方式的变化",
+          "reviewUnit": "transport",
+          "type": "reading",
+          "prompt": "What did the narrator ride in the old city?",
+          "options": [
+            "The freeway",
+            "A ferry",
+            "The subway"
+          ],
+          "answer": 2,
+          "explanation": "used to ride the subway 对应旧城市；freeway 对应现在。",
+          "passage": "I used to ride the subway.\nNow I ride the freeway.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I used to ride the subway.\nNow I ride the freeway.",
+              "source": "《My New City》6、10 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "What did the narrator ride in the old city?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-city-q04",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New City",
+          "target": "两座城市的不同气味",
+          "reviewUnit": "smells",
+          "type": "reading",
+          "prompt": "Which smell belongs to the new city?",
+          "options": [
+            "The ocean",
+            "Different foods",
+            "Smoke from a fire"
+          ],
+          "answer": 0,
+          "explanation": "Now I smell the ocean 明确指出新城市的气味。",
+          "passage": "I used to smell different foods.\nNow I smell the ocean.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I used to smell different foods.\nNow I smell the ocean.",
+              "source": "《My New City》7、11 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which smell belongs to the new city?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-city-q05",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New City",
+          "target": "理解叙述者对两座城市的感受",
+          "reviewUnit": "feelings",
+          "type": "reading",
+          "prompt": "How does the narrator feel about the two cities?",
+          "options": [
+            "The narrator no longer likes the old city.",
+            "The narrator misses the old city sometimes and likes both just as much.",
+            "The narrator dislikes the new city."
+          ],
+          "answer": 1,
+          "explanation": "miss 是想念，just as much 表示喜欢程度相同。",
+          "passage": "Sometimes I miss my old city. I like my new city just as much.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Sometimes I miss my old city. I like my new city just as much.",
+              "source": "《My New City》12 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "How does the narrator feel about the two cities?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-school-q01",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New School",
+          "target": "两所学校的位置",
+          "reviewUnit": "location",
+          "type": "reading",
+          "prompt": "Which school is outside the city?",
+          "options": [
+            "The preschool",
+            "The new school",
+            "Both schools"
+          ],
+          "answer": 0,
+          "explanation": "in the country 指在乡下；新学校在城市。",
+          "passage": "My preschool is in the country.\nMy new school is in the city.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "My preschool is in the country.\nMy new school is in the city.",
+              "source": "《My New School》4–5 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which school is outside the city?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-school-q02",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New School",
+          "target": "上学交通的变化",
+          "reviewUnit": "travel",
+          "type": "reading",
+          "prompt": "Which vehicle will take the narrator to the new school?",
+          "options": [
+            "A car",
+            "A bus",
+            "A train"
+          ],
+          "answer": 1,
+          "explanation": "will ride the bus 写的是去新学校的方式；现在坐小汽车去学前班。",
+          "passage": "I ride in a car to preschool.\nI will ride the bus to my new school.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I ride in a car to preschool.\nI will ride the bus to my new school.",
+              "source": "《My New School》6–7 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which vehicle will take the narrator to the new school?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-school-q03",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New School",
+          "target": "在校时长的变化",
+          "reviewUnit": "school-day",
+          "type": "reading",
+          "prompt": "How long will the narrator be at the new school each day?",
+          "options": [
+            "Only in the morning",
+            "Only in the afternoon",
+            "All day"
+          ],
+          "answer": 2,
+          "explanation": "all day 表示一整天；in the morning 是现在学前班的时段。",
+          "passage": "I am at preschool in the morning.\nI will be at my new school all day.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I am at preschool in the morning.\nI will be at my new school all day.",
+              "source": "《My New School》8–9 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "How long will the narrator be at the new school each day?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-school-q04",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New School",
+          "target": "谁读故事与谁将学阅读",
+          "reviewUnit": "reading-roles",
+          "type": "reading",
+          "prompt": "What will the narrator learn to do at the new school?",
+          "options": [
+            "Read",
+            "Drive a car",
+            "Teach preschool"
+          ],
+          "answer": 0,
+          "explanation": "I will learn to read 指孩子将学阅读。现在是学前班老师读故事。",
+          "passage": "My teacher reads stories at preschool.\nI will learn to read at my new school.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "My teacher reads stories at preschool.\nI will learn to read at my new school.",
+              "source": "《My New School》10–11 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "What will the narrator learn to do at the new school?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "raz-d-my-new-school-q05",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "My New School",
+          "target": "两所学校的共同点",
+          "reviewUnit": "friends",
+          "type": "reading",
+          "prompt": "What does the narrator expect both schools to have in common?",
+          "options": [
+            "Both schools are in the city.",
+            "The narrator will have friends there.",
+            "Both school days last all day."
+          ],
+          "answer": 1,
+          "explanation": "too 意为“也”，说明有朋友这一点会延续到新学校。",
+          "passage": "I have friends at my preschool. I will have friends at my new school, too!",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I have friends at my preschool. I will have friends at my new school, too!",
+              "source": "《My New School》12 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "What does the narrator expect both schools to have in common?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q01",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "分类：企鹅是鸟",
+          "reviewUnit": "bird",
+          "type": "reading",
+          "prompt": "How are all penguins classified in the text?",
+          "options": [
+            "As birds",
+            "As fish",
+            "As insects"
+          ],
+          "answer": 0,
+          "explanation": "All 限定范围，birds 给出了分类。",
+          "passage": "All penguins are birds.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "All penguins are birds.",
+              "source": "《Penguins》正面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "How are all penguins classified in the text?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q02",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "能力：会游泳但不会飞",
+          "reviewUnit": "swim-fly",
+          "type": "reading",
+          "prompt": "Which two facts does the word “but” connect?",
+          "options": [
+            "Penguins fly well and cannot swim.",
+            "Penguins swim well and cannot fly.",
+            "Penguins can both swim and fly."
+          ],
+          "answer": 1,
+          "explanation": "but 连接并对比“擅长游泳”和“不能飞”。",
+          "passage": "All penguins are good swimmers, but they cannot fly.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "All penguins are good swimmers, but they cannot fly.",
+              "source": "《Penguins》正面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which two facts does the word “but” connect?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q03",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "栖息地：many 的范围与南极环境",
+          "reviewUnit": "antarctica",
+          "type": "reading",
+          "prompt": "What does the card say about where penguins live?",
+          "options": [
+            "All live in hot places.",
+            "None live in Antarctica.",
+            "Many live in a cold place with lots of ice."
+          ],
+          "answer": 2,
+          "explanation": "many 指许多，不能换成 all；南极寒冷且有许多冰。",
+          "passage": "Many penguins live in Antarctica. Antarctica is a cold place with lots of ice.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Many penguins live in Antarctica. Antarctica is a cold place with lots of ice.",
+              "source": "《Penguins》正面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "What does the card say about where penguins live?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q04",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "有些企鹅能在冰冷海域生活",
+          "reviewUnit": "icy-sea",
+          "type": "reading",
+          "prompt": "Which statement keeps the same meaning as the sentence?",
+          "options": [
+            "Living in icy seawater is possible for some penguins.",
+            "Every penguin must live in icy seawater.",
+            "No penguin can live in icy seawater."
+          ],
+          "answer": 0,
+          "explanation": "some 说明至少一部分；can 是“能够”，不是 must。",
+          "passage": "Some penguins can live in the icy sea.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Some penguins can live in the icy sea.",
+              "source": "《Penguins》正面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which statement keeps the same meaning as the sentence?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q05",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "辨认最高的企鹅种类",
+          "reviewUnit": "emperor-tallest",
+          "type": "reading",
+          "prompt": "The card labels the tallest kind. What is it called?",
+          "options": [
+            "King penguin",
+            "Emperor penguin",
+            "Little penguin"
+          ],
+          "answer": 1,
+          "explanation": "图注 emperor penguin 指出 “this kind” 是帝企鹅。",
+          "passage": "This kind of penguin is the tallest penguin there is.\nemperor penguin",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "This kind of penguin is the tallest penguin there is.\nemperor penguin",
+              "source": "《Penguins》背面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "The card labels the tallest kind. What is it called?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q06",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "帝企鹅的颜色与部位匹配",
+          "reviewUnit": "emperor-marks",
+          "type": "reading",
+          "prompt": "Which part can be either orange or yellow in the text?",
+          "options": [
+            "The beak",
+            "The feet",
+            "The neck"
+          ],
+          "answer": 2,
+          "explanation": "orange or yellow 修饰颈部；文本把喙描述为橙色。",
+          "passage": "They have orange beaks. They have orange or yellow on their necks.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "They have orange beaks. They have orange or yellow on their necks.",
+              "source": "《Penguins》背面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which part can be either orange or yellow in the text?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q07",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "幼鸟外形：灰色、绒毛蓬松",
+          "reviewUnit": "chicks",
+          "type": "reading",
+          "prompt": "Which words describe the babies?",
+          "options": [
+            "Grey and fluffy",
+            "Black and white",
+            "Orange and yellow"
+          ],
+          "answer": 0,
+          "explanation": "grey and fluffy 明确形容幼鸟；不要混用成鸟的颜色。",
+          "passage": "Their babies are grey and fluffy.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Their babies are grey and fluffy.",
+              "source": "《Penguins》背面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Which words describe the babies?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "scholastic-l3-card9-penguins-q08",
+          "change": "added",
+          "reason": "据逐页核对的阅读原文新增代表性阅读题。",
+          "lesson": "Penguins",
+          "target": "企鹅父母共同照顾幼鸟",
+          "reviewUnit": "parents",
+          "type": "reading",
+          "prompt": "Who takes care of the babies in the text?",
+          "options": [
+            "Only the mums",
+            "Both mums and dads",
+            "Only the dads"
+          ],
+          "answer": 1,
+          "explanation": "mums and dads 指父母双方。",
+          "passage": "Penguin mums and dads take good care of their babies.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Penguin mums and dads take good care of their babies.",
+              "source": "《Penguins》背面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Who takes care of the babies in the text?",
+              "source": "依据原文编写的阅读练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q01",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "door：门",
+          "reviewUnit": "door",
+          "type": "choice",
+          "prompt": "词义练习：door 的常用词义是什么？",
+          "options": [
+            "门",
+            "地面；地板",
+            "冰箱"
+          ],
+          "answer": 0,
+          "explanation": "door 表示“门”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "door",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "door → 门",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q02",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "door：门",
+          "reviewUnit": "door",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPlease close the ___ before you leave so nobody can walk into the room.",
+          "options": [
+            "floor",
+            "door",
+            "fridge"
+          ],
+          "answer": 1,
+          "explanation": "close 和 walk into 提示这是出入口上的门。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "door",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Please close the door before you leave so nobody can walk into the room.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q03",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "floor：地面；地板",
+          "reviewUnit": "floor",
+          "type": "choice",
+          "prompt": "词义练习：floor 的常用词义是什么？",
+          "options": [
+            "门",
+            "灯；照明",
+            "地面；地板"
+          ],
+          "answer": 2,
+          "explanation": "floor 表示“地面；地板”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "floor",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "floor → 地面；地板",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q04",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "floor：地面；地板",
+          "reviewUnit": "floor",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nTake off your muddy shoes so the ___ stays clean.",
+          "options": [
+            "floor",
+            "door",
+            "light"
+          ],
+          "answer": 0,
+          "explanation": "泥鞋踩过的是地面。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "floor",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Take off your muddy shoes so the floor stays clean.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q05",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "fridge：冰箱",
+          "reviewUnit": "fridge",
+          "type": "choice",
+          "prompt": "词义练习：fridge 的常用词义是什么？",
+          "options": [
+            "灶具；炊具",
+            "冰箱",
+            "碗"
+          ],
+          "answer": 1,
+          "explanation": "fridge 表示“冰箱”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "fridge",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "fridge → 冰箱",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q06",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "fridge：冰箱",
+          "reviewUnit": "fridge",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPut the milk in the ___ so it stays cold.",
+          "options": [
+            "cooker",
+            "bowl",
+            "fridge"
+          ],
+          "answer": 2,
+          "explanation": "保持牛奶低温需要冰箱。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "fridge",
+              "source": "固定素材词汇回顾图055 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Put the milk in the fridge so it stays cold.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q07",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "light：灯；照明",
+          "reviewUnit": "light",
+          "type": "choice",
+          "prompt": "词义练习：light 的常用词义是什么？",
+          "options": [
+            "灯；照明",
+            "灶具；炊具",
+            "电脑；计算机"
+          ],
+          "answer": 0,
+          "explanation": "light 表示“灯；照明”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "light",
+              "source": "固定素材词汇回顾图055、084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "light → 灯；照明",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q08",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "light：灯；照明",
+          "reviewUnit": "light",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI can't see my book. Could you turn on the ___?",
+          "options": [
+            "cooker",
+            "light",
+            "computer"
+          ],
+          "answer": 1,
+          "explanation": "看不清书时打开用来照明的灯；这里不是形容词“轻的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "light",
+              "source": "固定素材词汇回顾图055、084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I can't see my book. Could you turn on the light?",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q09",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "room：房间；室内隔间",
+          "reviewUnit": "room",
+          "type": "choice",
+          "prompt": "词义练习：room 的常用词义是什么？",
+          "options": [
+            "地面；地板",
+            "门",
+            "房间；室内隔间"
+          ],
+          "answer": 2,
+          "explanation": "room 表示“房间；室内隔间”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "room",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "room → 房间；室内隔间",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q10",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "room：房间；室内隔间",
+          "reviewUnit": "room",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nEach student has a bed and a desk in their own ___ at the camp.",
+          "options": [
+            "room",
+            "floor",
+            "door"
+          ],
+          "answer": 0,
+          "explanation": "床和书桌都放在这个室内隔间里。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "room",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Each student has a bed and a desk in their own room at the camp.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q11",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "colour：颜色；色彩",
+          "reviewUnit": "colour",
+          "type": "choice",
+          "prompt": "词义练习：colour 的常用词义是什么？",
+          "options": [
+            "门",
+            "颜色；色彩",
+            "房间；室内隔间"
+          ],
+          "answer": 1,
+          "explanation": "colour 表示“颜色；色彩”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "colour",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "colour → 颜色；色彩",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q12",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "colour：颜色；色彩",
+          "reviewUnit": "colour",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nWhat ___ is your bag, blue or green?",
+          "options": [
+            "door",
+            "room",
+            "colour"
+          ],
+          "answer": 2,
+          "explanation": "blue 和 green 指颜色；colour 是英式拼法。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "colour",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "What colour is your bag, blue or green?",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q13",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "black：黑色的",
+          "reviewUnit": "black",
+          "type": "choice",
+          "prompt": "词义练习：black 的常用词义是什么？",
+          "options": [
+            "黑色的",
+            "白色的",
+            "黄色的"
+          ],
+          "answer": 0,
+          "explanation": "black 表示“黑色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "black",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "black → 黑色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q14",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "black：黑色的",
+          "reviewUnit": "black",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe ink in this pen is as ___ as coal.",
+          "options": [
+            "white",
+            "black",
+            "yellow"
+          ],
+          "answer": 1,
+          "explanation": "coal（煤）通常用来比喻黑色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "black",
+              "source": "固定素材词汇回顾图056 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The ink in this pen is as black as coal.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q15",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "white：白色的",
+          "reviewUnit": "white",
+          "type": "choice",
+          "prompt": "词义练习：white 的常用词义是什么？",
+          "options": [
+            "黑色的",
+            "绿色的",
+            "白色的"
+          ],
+          "answer": 2,
+          "explanation": "white 表示“白色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "white",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "white → 白色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q16",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "white：白色的",
+          "reviewUnit": "white",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nIn the picture the fresh snow is bright ___.",
+          "options": [
+            "white",
+            "black",
+            "green"
+          ],
+          "answer": 0,
+          "explanation": "fresh snow（新雪）的颜色是白色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "white",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "In the picture the fresh snow is bright white.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q17",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "blue：蓝色的",
+          "reviewUnit": "blue",
+          "type": "choice",
+          "prompt": "词义练习：blue 的常用词义是什么？",
+          "options": [
+            "棕色的；褐色的",
+            "蓝色的",
+            "橙色的"
+          ],
+          "answer": 1,
+          "explanation": "blue 表示“蓝色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "blue",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "blue → 蓝色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q18",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "blue：蓝色的",
+          "reviewUnit": "blue",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI painted the sky ___ to show a clear, sunny day.",
+          "options": [
+            "brown",
+            "orange",
+            "blue"
+          ],
+          "answer": 2,
+          "explanation": "clear, sunny day 提示清朗的蓝天。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "blue",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I painted the sky blue to show a clear, sunny day.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q19",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "orange：橙色的",
+          "reviewUnit": "orange",
+          "type": "choice",
+          "prompt": "词义练习：orange 的常用词义是什么？",
+          "options": [
+            "橙色的",
+            "蓝色的",
+            "紫色的"
+          ],
+          "answer": 0,
+          "explanation": "orange 表示“橙色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "orange",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "orange → 橙色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q20",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "orange：橙色的",
+          "reviewUnit": "orange",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI mixed red and yellow paint; now the paint is ___.",
+          "options": [
+            "blue",
+            "orange",
+            "purple"
+          ],
+          "answer": 1,
+          "explanation": "红色与黄色颜料混合后得到橙色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "orange",
+              "source": "固定素材词汇回顾图057 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I mixed red and yellow paint; now the paint is orange.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q21",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "red：红色的",
+          "reviewUnit": "red",
+          "type": "choice",
+          "prompt": "词义练习：red 的常用词义是什么？",
+          "options": [
+            "绿色的",
+            "白色的",
+            "红色的"
+          ],
+          "answer": 2,
+          "explanation": "red 表示“红色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "red",
+              "source": "固定素材词汇回顾图058 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "red → 红色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q22",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "red：红色的",
+          "reviewUnit": "red",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe traffic light turned ___, so the driver stopped.",
+          "options": [
+            "red",
+            "green",
+            "white"
+          ],
+          "answer": 0,
+          "explanation": "停在路口对应红灯；绿灯允许通行。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "red",
+              "source": "固定素材词汇回顾图058 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The traffic light turned red, so the driver stopped.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q23",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "green：绿色的",
+          "reviewUnit": "green",
+          "type": "choice",
+          "prompt": "词义练习：green 的常用词义是什么？",
+          "options": [
+            "银色的",
+            "绿色的",
+            "粉红色的"
+          ],
+          "answer": 1,
+          "explanation": "green 表示“绿色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "green",
+              "source": "固定素材词汇回顾图058 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "green → 绿色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q24",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "green：绿色的",
+          "reviewUnit": "green",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nUse the ___ pencil to make the fresh grass look real.",
+          "options": [
+            "silver",
+            "pink",
+            "green"
+          ],
+          "answer": 2,
+          "explanation": "fresh grass（青草）是绿色的。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "green",
+              "source": "固定素材词汇回顾图058 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Use the green pencil to make the fresh grass look real.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q25",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "brown：棕色的；褐色的",
+          "reviewUnit": "brown",
+          "type": "choice",
+          "prompt": "词义练习：brown 的常用词义是什么？",
+          "options": [
+            "棕色的；褐色的",
+            "粉红色的",
+            "蓝色的"
+          ],
+          "answer": 0,
+          "explanation": "brown 表示“棕色的；褐色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "brown",
+              "source": "固定素材词汇回顾图058–059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "brown → 棕色的；褐色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q26",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "brown：棕色的；褐色的",
+          "reviewUnit": "brown",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nColour the tree trunk ___ and the leaves green.",
+          "options": [
+            "pink",
+            "brown",
+            "blue"
+          ],
+          "answer": 1,
+          "explanation": "常见插画中树干画成棕色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "brown",
+              "source": "固定素材词汇回顾图058–059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Colour the tree trunk brown and the leaves green.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q27",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "bowl：碗",
+          "reviewUnit": "bowl",
+          "type": "choice",
+          "prompt": "词义练习：bowl 的常用词义是什么？",
+          "options": [
+            "冰箱",
+            "灶具；炊具",
+            "碗"
+          ],
+          "answer": 2,
+          "explanation": "bowl 表示“碗”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bowl",
+              "source": "固定素材词汇回顾图058–059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "bowl → 碗",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q28",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "bowl：碗",
+          "reviewUnit": "bowl",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPour the soup into a ___ and eat it with a spoon.",
+          "options": [
+            "bowl",
+            "fridge",
+            "cooker"
+          ],
+          "answer": 0,
+          "explanation": "用勺子喝汤时，汤盛在碗里。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bowl",
+              "source": "固定素材词汇回顾图058–059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Pour the soup into a bowl and eat it with a spoon.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q29",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "cooker：灶具；炊具",
+          "reviewUnit": "cooker",
+          "type": "choice",
+          "prompt": "词义练习：cooker 的常用词义是什么？",
+          "options": [
+            "冰箱",
+            "灶具；炊具",
+            "地面；地板"
+          ],
+          "answer": 1,
+          "explanation": "cooker 表示“灶具；炊具”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "cooker",
+              "source": "固定素材词汇回顾图059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "cooker → 灶具；炊具",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colours-kitchen-vocabulary-q30",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Colours & Kitchen · 颜色与厨房",
+          "target": "cooker：灶具；炊具",
+          "reviewUnit": "cooker",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe pan is on the ___ because we're frying an egg.",
+          "options": [
+            "fridge",
+            "floor",
+            "cooker"
+          ],
+          "answer": 2,
+          "explanation": "煎蛋要把锅放在用来加热烹调的灶具上。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "cooker",
+              "source": "固定素材词汇回顾图059 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The pan is on the cooker because we're frying an egg.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q01",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "grey：灰色的",
+          "reviewUnit": "grey",
+          "type": "choice",
+          "prompt": "词义练习：grey 的常用词义是什么？",
+          "options": [
+            "灰色的",
+            "黄色的",
+            "红色的"
+          ],
+          "answer": 0,
+          "explanation": "grey 表示“灰色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "grey",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "grey → 灰色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q02",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "grey：灰色的",
+          "reviewUnit": "grey",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe sky went ___ before it rained, like the colour of ash.",
+          "options": [
+            "yellow",
+            "grey",
+            "red"
+          ],
+          "answer": 1,
+          "explanation": "ash（灰烬）给出了灰色色调。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "grey",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The sky went grey before it rained, like the colour of ash.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q03",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "gate：大门；栅栏门",
+          "reviewUnit": "gate",
+          "type": "choice",
+          "prompt": "词义练习：gate 的常用词义是什么？",
+          "options": [
+            "窗帘；帘子",
+            "抽屉",
+            "大门；栅栏门"
+          ],
+          "answer": 2,
+          "explanation": "gate 表示“大门；栅栏门”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "gate",
+              "source": "固定素材词汇回顾图084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "gate → 大门；栅栏门",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q04",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "gate：大门；栅栏门",
+          "reviewUnit": "gate",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nGo through the ___ in the garden fence.",
+          "options": [
+            "gate",
+            "curtain",
+            "drawer"
+          ],
+          "answer": 0,
+          "explanation": "花园围栏的出入口是 gate。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "gate",
+              "source": "固定素材词汇回顾图084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Go through the gate in the garden fence.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q05",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "dark：黑暗的；光线暗的",
+          "reviewUnit": "dark",
+          "type": "choice",
+          "prompt": "词义练习：dark 的常用词义是什么？",
+          "options": [
+            "金色的",
+            "黑暗的；光线暗的",
+            "浅淡的；苍白的"
+          ],
+          "answer": 1,
+          "explanation": "dark 表示“黑暗的；光线暗的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "dark",
+              "source": "固定素材词汇回顾图084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "dark → 黑暗的；光线暗的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q06",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "dark：黑暗的；光线暗的",
+          "reviewUnit": "dark",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nWhen we turned off every lamp, the hallway became ___.",
+          "options": [
+            "golden",
+            "pale",
+            "dark"
+          ],
+          "answer": 2,
+          "explanation": "所有灯熄灭后走廊没有照明，变得黑暗。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "dark",
+              "source": "固定素材词汇回顾图084 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "When we turned off every lamp, the hallway became dark.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q07",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "golden：金色的",
+          "reviewUnit": "golden",
+          "type": "choice",
+          "prompt": "词义练习：golden 的常用词义是什么？",
+          "options": [
+            "金色的",
+            "银色的",
+            "灰色的"
+          ],
+          "answer": 0,
+          "explanation": "golden 表示“金色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "golden",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "golden → 金色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q08",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "golden：金色的",
+          "reviewUnit": "golden",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe winner's medal looks ___, the same colour as real gold.",
+          "options": [
+            "silver",
+            "golden",
+            "grey"
+          ],
+          "answer": 1,
+          "explanation": "same colour as real gold 明确指金色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "golden",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The winner's medal looks golden, the same colour as real gold.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q09",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "pale：浅淡的；苍白的",
+          "reviewUnit": "pale",
+          "type": "choice",
+          "prompt": "词义练习：pale 的常用词义是什么？",
+          "options": [
+            "黑暗的；光线暗的",
+            "紫色的",
+            "浅淡的；苍白的"
+          ],
+          "answer": 2,
+          "explanation": "pale 表示“浅淡的；苍白的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "pale",
+              "source": "固定素材词汇回顾图086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "pale → 浅淡的；苍白的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q10",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "pale：浅淡的；苍白的",
+          "reviewUnit": "pale",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nMix a little blue with a lot of white to get a ___ blue.",
+          "options": [
+            "pale",
+            "dark",
+            "purple"
+          ],
+          "answer": 0,
+          "explanation": "大量白色会使蓝色变浅淡。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "pale",
+              "source": "固定素材词汇回顾图086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Mix a little blue with a lot of white to get a pale blue.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q11",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "toilet：坐便器；马桶",
+          "reviewUnit": "toilet",
+          "type": "choice",
+          "prompt": "词义练习：toilet 的常用词义是什么？",
+          "options": [
+            "镜子",
+            "坐便器；马桶",
+            "沙发"
+          ],
+          "answer": 1,
+          "explanation": "toilet 表示“坐便器；马桶”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "toilet",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "toilet → 坐便器；马桶",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q12",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "toilet：坐便器；马桶",
+          "reviewUnit": "toilet",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nAfter using the ___, flush it and wash your hands.",
+          "options": [
+            "mirror",
+            "sofa",
+            "toilet"
+          ],
+          "answer": 2,
+          "explanation": "flush（冲水）指出这里是马桶。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "toilet",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "After using the toilet, flush it and wash your hands.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q13",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "mirror：镜子",
+          "reviewUnit": "mirror",
+          "type": "choice",
+          "prompt": "词义练习：mirror 的常用词义是什么？",
+          "options": [
+            "镜子",
+            "窗帘；帘子",
+            "地毯"
+          ],
+          "answer": 0,
+          "explanation": "mirror 表示“镜子”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "mirror",
+              "source": "固定素材词汇回顾图085–086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "mirror → 镜子",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q14",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "mirror：镜子",
+          "reviewUnit": "mirror",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nUse the ___ to see whether your hat is straight.",
+          "options": [
+            "curtain",
+            "mirror",
+            "carpet"
+          ],
+          "answer": 1,
+          "explanation": "能照出样子的是镜子。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "mirror",
+              "source": "固定素材词汇回顾图085–086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Use the mirror to see whether your hat is straight.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q15",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "yellow：黄色的",
+          "reviewUnit": "yellow",
+          "type": "choice",
+          "prompt": "词义练习：yellow 的常用词义是什么？",
+          "options": [
+            "蓝色的",
+            "灰色的",
+            "黄色的"
+          ],
+          "answer": 2,
+          "explanation": "yellow 表示“黄色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "yellow",
+              "source": "固定素材词汇回顾图088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "yellow → 黄色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q16",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "yellow：黄色的",
+          "reviewUnit": "yellow",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nFill the picture of the ripe lemon with ___ paint.",
+          "options": [
+            "yellow",
+            "blue",
+            "grey"
+          ],
+          "answer": 0,
+          "explanation": "成熟柠檬为黄色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "yellow",
+              "source": "固定素材词汇回顾图088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Fill the picture of the ripe lemon with yellow paint.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q17",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "silver：银色的",
+          "reviewUnit": "silver",
+          "type": "choice",
+          "prompt": "词义练习：silver 的常用词义是什么？",
+          "options": [
+            "金色的",
+            "银色的",
+            "棕色的；褐色的"
+          ],
+          "answer": 1,
+          "explanation": "silver 表示“银色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "silver",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "silver → 银色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q18",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "silver：银色的",
+          "reviewUnit": "silver",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nFor the robot, use the colour of a shiny grey metal. Paint it ___.",
+          "options": [
+            "golden",
+            "brown",
+            "silver"
+          ],
+          "answer": 2,
+          "explanation": "silver 表示有银白色金属光泽；golden 是金色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "silver",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "For the robot, use the colour of a shiny grey metal. Paint it silver.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q19",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "sofa：沙发",
+          "reviewUnit": "sofa",
+          "type": "choice",
+          "prompt": "词义练习：sofa 的常用词义是什么？",
+          "options": [
+            "沙发",
+            "扶手椅",
+            "电脑；计算机"
+          ],
+          "answer": 0,
+          "explanation": "sofa 表示“沙发”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "sofa",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "sofa → 沙发",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q20",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "sofa：沙发",
+          "reviewUnit": "sofa",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nAll three children sat together on the ___ to watch TV.",
+          "options": [
+            "armchair",
+            "sofa",
+            "computer"
+          ],
+          "answer": 1,
+          "explanation": "三个人一起坐的是多人沙发，不是单人扶手椅。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "sofa",
+              "source": "固定素材词汇回顾图087–088 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "All three children sat together on the sofa to watch TV.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q21",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "purple：紫色的",
+          "reviewUnit": "purple",
+          "type": "choice",
+          "prompt": "词义练习：purple 的常用词义是什么？",
+          "options": [
+            "绿色的",
+            "黄色的",
+            "紫色的"
+          ],
+          "answer": 2,
+          "explanation": "purple 表示“紫色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "purple",
+              "source": "固定素材词汇回顾图087 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "purple → 紫色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q22",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "purple：紫色的",
+          "reviewUnit": "purple",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nMix red and blue paint to make ___.",
+          "options": [
+            "purple",
+            "green",
+            "yellow"
+          ],
+          "answer": 0,
+          "explanation": "普通颜料里红色与蓝色混合可得到紫色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "purple",
+              "source": "固定素材词汇回顾图087 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Mix red and blue paint to make purple.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q23",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "key：钥匙",
+          "reviewUnit": "key",
+          "type": "choice",
+          "prompt": "词义练习：key 的常用词义是什么？",
+          "options": [
+            "镜子",
+            "钥匙",
+            "毯子；毛毯"
+          ],
+          "answer": 1,
+          "explanation": "key 表示“钥匙”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "key",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "key → 钥匙",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q24",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "key：钥匙",
+          "reviewUnit": "key",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI put the ___ in the lock and opened the door.",
+          "options": [
+            "mirror",
+            "blanket",
+            "key"
+          ],
+          "answer": 2,
+          "explanation": "放进锁里开门的物件是钥匙。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "key",
+              "source": "固定素材词汇回顾图085 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I put the key in the lock and opened the door.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q25",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "pink：粉红色的",
+          "reviewUnit": "pink",
+          "type": "choice",
+          "prompt": "词义练习：pink 的常用词义是什么？",
+          "options": [
+            "粉红色的",
+            "棕色的；褐色的",
+            "绿色的"
+          ],
+          "answer": 0,
+          "explanation": "pink 表示“粉红色的”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "pink",
+              "source": "固定素材词汇回顾图086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "pink → 粉红色的",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-colour-shades-home-vocabulary-q26",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Shades & Home · 色调与家中物品",
+          "target": "pink：粉红色的",
+          "reviewUnit": "pink",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nIf you mix just a little red into white paint, it turns ___.",
+          "options": [
+            "brown",
+            "pink",
+            "green"
+          ],
+          "answer": 1,
+          "explanation": "在白颜料里加少量红颜料会调成粉红色。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "pink",
+              "source": "固定素材词汇回顾图086 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "If you mix just a little red into white paint, it turns pink.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q01",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "address：地址",
+          "reviewUnit": "address",
+          "type": "choice",
+          "prompt": "词义练习：address 的常用词义是什么？",
+          "options": [
+            "地址",
+            "浴室；卫生间",
+            "公寓；一套住房"
+          ],
+          "answer": 0,
+          "explanation": "address 表示“地址”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "address",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "address → 地址",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q02",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "address：地址",
+          "reviewUnit": "address",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nWrite your street and house number here: this box is for your ___.",
+          "options": [
+            "bathroom",
+            "address",
+            "apartment"
+          ],
+          "answer": 1,
+          "explanation": "街道和门牌号是地址的组成部分。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "address",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Write your street and house number here: this box is for your address.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q03",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "flat / apartment：公寓；一套住房",
+          "reviewUnit": "apartment-flat",
+          "type": "choice",
+          "prompt": "词义练习：flat / apartment 的常用词义是什么？",
+          "options": [
+            "浴室；卫生间",
+            "抽屉",
+            "公寓；一套住房"
+          ],
+          "answer": 2,
+          "explanation": "flat / apartment 表示“公寓；一套住房”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "flat / apartment",
+              "source": "固定素材词汇回顾图084、090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "flat / apartment → 公寓；一套住房",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q04",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "flat / apartment：公寓；一套住房",
+          "reviewUnit": "apartment-flat",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThere's one building with eight homes. Each home is a ___.",
+          "options": [
+            "flat",
+            "bathroom",
+            "drawer"
+          ],
+          "answer": 0,
+          "explanation": "flat 与 apartment 在“一套公寓住房”这个主要词义上对应。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "flat / apartment",
+              "source": "固定素材词汇回顾图084、090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "There's one building with eight homes. Each home is a flat.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q05",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bathroom：浴室；卫生间",
+          "reviewUnit": "bathroom",
+          "type": "choice",
+          "prompt": "词义练习：bathroom 的常用词义是什么？",
+          "options": [
+            "餐厅；吃饭的房间",
+            "浴室；卫生间",
+            "窗帘；帘子"
+          ],
+          "answer": 1,
+          "explanation": "bathroom 表示“浴室；卫生间”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bathroom",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "bathroom → 浴室；卫生间",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q06",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bathroom：浴室；卫生间",
+          "reviewUnit": "bathroom",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nThe ___ has the sink where I brush my teeth every morning.",
+          "options": [
+            "dining room",
+            "curtain",
+            "bathroom"
+          ],
+          "answer": 2,
+          "explanation": "刷牙所用的洗手池在浴室或卫生间。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bathroom",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "The bathroom has the sink where I brush my teeth every morning.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q07",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "armchair：扶手椅",
+          "reviewUnit": "armchair",
+          "type": "choice",
+          "prompt": "词义练习：armchair 的常用词义是什么？",
+          "options": [
+            "扶手椅",
+            "沙发",
+            "毯子；毛毯"
+          ],
+          "answer": 0,
+          "explanation": "armchair 表示“扶手椅”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "armchair",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "armchair → 扶手椅",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q08",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "armchair：扶手椅",
+          "reviewUnit": "armchair",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI want a seat for just one person, with a place to rest each arm. I'll buy the ___.",
+          "options": [
+            "sofa",
+            "armchair",
+            "blanket"
+          ],
+          "answer": 1,
+          "explanation": "for one person 和休息手臂的两侧支撑指单人扶手椅。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "armchair",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I want a seat for just one person, with a place to rest each arm. I'll buy the armchair.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q09",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bath：泡澡；洗澡（名词）",
+          "reviewUnit": "bath",
+          "type": "choice",
+          "prompt": "词义练习：bath 的常用词义是什么？",
+          "options": [
+            "坐便器；马桶",
+            "冰箱",
+            "泡澡；洗澡（名词）"
+          ],
+          "answer": 2,
+          "explanation": "bath 表示“泡澡；洗澡（名词）”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bath",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "bath → 泡澡；洗澡（名词）",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q10",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bath：泡澡；洗澡（名词）",
+          "reviewUnit": "bath",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nAfter football I took a long ___ in warm water.",
+          "options": [
+            "bath",
+            "toilet",
+            "fridge"
+          ],
+          "answer": 0,
+          "explanation": "took a bath 是洗澡，in warm water 提示泡澡。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bath",
+              "source": "固定素材词汇回顾图090 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "After football I took a long bath in warm water.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q11",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "carpet：地毯",
+          "reviewUnit": "carpet",
+          "type": "choice",
+          "prompt": "词义练习：carpet 的常用词义是什么？",
+          "options": [
+            "窗帘；帘子",
+            "地毯",
+            "书架上的一层；搁书的架板"
+          ],
+          "answer": 1,
+          "explanation": "carpet 表示“地毯”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "carpet",
+              "source": "固定素材词汇回顾图092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "carpet → 地毯",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q12",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "carpet：地毯",
+          "reviewUnit": "carpet",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nWe walked barefoot on the soft ___ covering the floor.",
+          "options": [
+            "curtain",
+            "bookshelf",
+            "carpet"
+          ],
+          "answer": 2,
+          "explanation": "covering the floor 表明它铺在地面上。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "carpet",
+              "source": "固定素材词汇回顾图092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "We walked barefoot on the soft carpet covering the floor.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q13",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "drawer：抽屉",
+          "reviewUnit": "drawer",
+          "type": "choice",
+          "prompt": "词义练习：drawer 的常用词义是什么？",
+          "options": [
+            "抽屉",
+            "地毯",
+            "镜子"
+          ],
+          "answer": 0,
+          "explanation": "drawer 表示“抽屉”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "drawer",
+              "source": "固定素材词汇回顾图094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "drawer → 抽屉",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q14",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "drawer：抽屉",
+          "reviewUnit": "drawer",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPull open the top ___ of the desk to find a pencil.",
+          "options": [
+            "carpet",
+            "drawer",
+            "mirror"
+          ],
+          "answer": 1,
+          "explanation": "书桌里可以拉开的收纳格是抽屉。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "drawer",
+              "source": "固定素材词汇回顾图094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Pull open the top drawer of the desk to find a pencil.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q15",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bookshelf：书架上的一层；搁书的架板",
+          "reviewUnit": "bookshelf",
+          "type": "choice",
+          "prompt": "词义练习：bookshelf 的常用词义是什么？",
+          "options": [
+            "毯子；毛毯",
+            "电脑；计算机",
+            "书架上的一层；搁书的架板"
+          ],
+          "answer": 2,
+          "explanation": "bookshelf 表示“书架上的一层；搁书的架板”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bookshelf",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "bookshelf → 书架上的一层；搁书的架板",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q16",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bookshelf：书架上的一层；搁书的架板",
+          "reviewUnit": "bookshelf",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPut the thin book on the top ___, just above the other two shelves.",
+          "options": [
+            "bookshelf",
+            "blanket",
+            "computer"
+          ],
+          "answer": 0,
+          "explanation": "top 与 other two shelves 指搁书的一层架板。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bookshelf",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Put the thin book on the top bookshelf, just above the other two shelves.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q17",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bookcase：书柜；带多层搁板的书架家具",
+          "reviewUnit": "bookcase",
+          "type": "choice",
+          "prompt": "词义练习：bookcase 的常用词义是什么？",
+          "options": [
+            "镜子",
+            "书柜；带多层搁板的书架家具",
+            "扶手椅"
+          ],
+          "answer": 1,
+          "explanation": "bookcase 表示“书柜；带多层搁板的书架家具”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bookcase",
+              "source": "固定素材词汇回顾图091–092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "bookcase → 书柜；带多层搁板的书架家具",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q18",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "bookcase：书柜；带多层搁板的书架家具",
+          "reviewUnit": "bookcase",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nWe bought a tall ___ with five shelves for all our books.",
+          "options": [
+            "mirror",
+            "armchair",
+            "bookcase"
+          ],
+          "answer": 2,
+          "explanation": "高大的五层书架家具整体是 bookcase。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "bookcase",
+              "source": "固定素材词汇回顾图091–092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "We bought a tall bookcase with five shelves for all our books.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q19",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "cupboard：贮物柜；橱柜",
+          "reviewUnit": "cupboard",
+          "type": "choice",
+          "prompt": "词义练习：cupboard 的常用词义是什么？",
+          "options": [
+            "贮物柜；橱柜",
+            "地毯",
+            "窗帘；帘子"
+          ],
+          "answer": 0,
+          "explanation": "cupboard 表示“贮物柜；橱柜”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "cupboard",
+              "source": "固定素材词汇回顾图093 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "cupboard → 贮物柜；橱柜",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q20",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "cupboard：贮物柜；橱柜",
+          "reviewUnit": "cupboard",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nOpen the doors of the kitchen ___ and get two plates out.",
+          "options": [
+            "carpet",
+            "cupboard",
+            "curtain"
+          ],
+          "answer": 1,
+          "explanation": "厨房里带门、用来存餐具的是橱柜。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "cupboard",
+              "source": "固定素材词汇回顾图093 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Open the doors of the kitchen cupboard and get two plates out.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q21",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "blanket：毯子；毛毯",
+          "reviewUnit": "blanket",
+          "type": "choice",
+          "prompt": "词义练习：blanket 的常用词义是什么？",
+          "options": [
+            "抽屉",
+            "电脑；计算机",
+            "毯子；毛毯"
+          ],
+          "answer": 2,
+          "explanation": "blanket 表示“毯子；毛毯”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "blanket",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "blanket → 毯子；毛毯",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q22",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "blanket：毯子；毛毯",
+          "reviewUnit": "blanket",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nI put another ___ over my legs because I felt cold.",
+          "options": [
+            "blanket",
+            "drawer",
+            "computer"
+          ],
+          "answer": 0,
+          "explanation": "盖在腿上保暖的是毯子。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "blanket",
+              "source": "固定素材词汇回顾图091 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "I put another blanket over my legs because I felt cold.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q23",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "downstairs：在楼下；往楼下",
+          "reviewUnit": "downstairs",
+          "type": "choice",
+          "prompt": "词义练习：downstairs 的常用词义是什么？",
+          "options": [
+            "在楼上；往楼上",
+            "在楼下；往楼下",
+            "在外面；往外面"
+          ],
+          "answer": 1,
+          "explanation": "downstairs 表示“在楼下；往楼下”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "downstairs",
+              "source": "固定素材词汇回顾图093–094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "downstairs → 在楼下；往楼下",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q24",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "downstairs：在楼下；往楼下",
+          "reviewUnit": "downstairs",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nMy bedroom is on the first floor. I go ___ to the ground floor for breakfast.",
+          "options": [
+            "upstairs",
+            "outside",
+            "downstairs"
+          ],
+          "answer": 2,
+          "explanation": "从英式 first floor 到 ground floor，需要下楼。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "downstairs",
+              "source": "固定素材词汇回顾图093–094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "My bedroom is on the first floor. I go downstairs to the ground floor for breakfast.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q25",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "curtain：窗帘；帘子",
+          "reviewUnit": "curtain",
+          "type": "choice",
+          "prompt": "词义练习：curtain 的常用词义是什么？",
+          "options": [
+            "窗帘；帘子",
+            "地毯",
+            "抽屉"
+          ],
+          "answer": 0,
+          "explanation": "curtain 表示“窗帘；帘子”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "curtain",
+              "source": "固定素材词汇回顾图093 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "curtain → 窗帘；帘子",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q26",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "curtain：窗帘；帘子",
+          "reviewUnit": "curtain",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nPull the ___ across the window to block the morning sun.",
+          "options": [
+            "carpet",
+            "curtain",
+            "drawer"
+          ],
+          "answer": 1,
+          "explanation": "拉到窗前遮光的是窗帘。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "curtain",
+              "source": "固定素材词汇回顾图093 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Pull the curtain across the window to block the morning sun.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q27",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "dining room：餐厅；吃饭的房间",
+          "reviewUnit": "dining-room",
+          "type": "choice",
+          "prompt": "词义练习：dining room 的常用词义是什么？",
+          "options": [
+            "浴室；卫生间",
+            "卧室",
+            "餐厅；吃饭的房间"
+          ],
+          "answer": 2,
+          "explanation": "dining room 表示“餐厅；吃饭的房间”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "dining room",
+              "source": "固定素材词汇回顾图093–094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "dining room → 餐厅；吃饭的房间",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q28",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "dining room：餐厅；吃饭的房间",
+          "reviewUnit": "dining-room",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nSet six places for dinner on the family table in the ___.",
+          "options": [
+            "dining room",
+            "bathroom",
+            "bedroom"
+          ],
+          "answer": 0,
+          "explanation": "为晚餐摆餐具的家庭房间是餐厅。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "dining room",
+              "source": "固定素材词汇回顾图093–094 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Set six places for dinner on the family table in the dining room.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q29",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增主要词义练习。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "computer：电脑；计算机",
+          "reviewUnit": "computer",
+          "type": "choice",
+          "prompt": "词义练习：computer 的常用词义是什么？",
+          "options": [
+            "灶具；炊具",
+            "电脑；计算机",
+            "镜子"
+          ],
+          "answer": 1,
+          "explanation": "computer 表示“电脑；计算机”。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "computer",
+              "source": "固定素材词汇回顾图092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "computer → 电脑；计算机",
+              "source": "按素材词条整理的词义练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "ket-rooms-furnishings-vocabulary-q30",
+          "change": "added",
+          "reason": "据已核对的 KET 词汇回顾新增原创考试形式语境题。",
+          "lesson": "Rooms & Furnishings · 房间与陈设",
+          "target": "computer：电脑；计算机",
+          "reviewUnit": "computer",
+          "type": "cloze",
+          "prompt": "原创考试形式练习：根据语境选词。\nTurn on the ___, type the report and save the file.",
+          "options": [
+            "cooker",
+            "mirror",
+            "computer"
+          ],
+          "answer": 2,
+          "explanation": "开机后打字和保存文件需要电脑。",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "computer",
+              "source": "固定素材词汇回顾图092 · 已核对词条；仅摘录英文表示"
+            },
+            {
+              "kind": "practice",
+              "text": "Turn on the computer, type the report and save the file.",
+              "source": "原创语境示例，非官方真题"
+            }
+          ]
+        }
+      ],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，再核查剩余的题目反馈。"
+      ],
+      "targetCounts": {
+        "newTargets": 61,
+        "derivativeQuestions": 0,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 0,
+        "reuse": 5,
+        "recovered": 10,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 50,
+          "remainingU": 50,
+          "C": null,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-12-03",
+              "count": null
+            },
+            {
+              "date": "2026-12-02",
+              "count": null
+            },
+            {
+              "date": "2026-12-01",
+              "count": null
+            },
+            {
+              "date": "2026-11-30",
+              "count": null
+            },
+            {
+              "date": "2026-11-29",
+              "count": null
+            },
+            {
+              "date": "2026-11-28",
+              "count": 7
+            },
+            {
+              "date": "2026-11-27",
+              "count": null
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      },
+      "verification": {
+        "commit": "ea7a37c686db722599cd088f4a4ecad3a7182ccf",
+        "actionsRun": "47131999499",
+        "bankVerified": true
+      }
+    },
+    {
       "runId": "c615c2e6-1d05-4fc9-bfb3-69de03f48da6",
       "date": "2026-12-02",
       "createdAt": "2026-12-02T14:43:05.000Z",
