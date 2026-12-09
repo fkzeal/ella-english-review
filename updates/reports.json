@@ -2,6 +2,100 @@
   "version": 1,
   "reports": [
     {
+      "runId": "10d749b3-52bf-400b-99f1-f79765fdc17f",
+      "date": "2026-12-09",
+      "createdAt": "2026-12-09T14:49:59.437Z",
+      "status": "partial",
+      "summary": "共享题库维持 r18（494 题）。本轮没有新素材、可核实的题目修复或满足条件的衍生题。《Animal Tongues》第 7 页反馈仍待清晰原图。",
+      "bankRevision": 18,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "飞书固定文档第 81 版共 246 个图片块。193 张已发布原图摘要一致，53 张重复图均关联已发布原图；未发现新图、晚到图或补页。KET 词汇继续复用已发布内容。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "真正新增或启用主要目标 I=0；原目标新增变式 0 题。按现有可练范围及记录，日初未初筛 U=50，目前未初筛 50，当天可核验首次检查 C=未知。复测积压 R、稳定掌握、完整七日平均 C/I 均缺可靠窗口数据，不能据此估算次日未测。首次作答可计初筛，复测不重复计。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "完整核查 4 条反馈，3 条为验证记录。剩余 1 条没有具体错误说明；反馈时版本、现行题目和保存的教材摘录一致。因缺第 7 页清晰原图，保留「需补充素材」，没有题目修复或状态回写。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "按主要目标、能力单元和评价指纹核查题族。复用 5，暂停扩题 10，待讲解 4，冷却 0，待题族核验 0，待原题或素材核查 2，日限额等待 0，目标限额等待 0，来源不合格 5。暂停扩题不等于稳定掌握。本轮公开改动仅为 updates/reports.json；共享题库和 35 段 MP3 已回读核对，账号同步接口和评价身份保持兼容。"
+        },
+        "derivatives": {
+          "value": "0",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，供题干与选项复核。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 0,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 0,
+        "reuse": 5,
+        "recovered": 10,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 50,
+          "remainingU": 50,
+          "C": null,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-12-09",
+              "count": null
+            },
+            {
+              "date": "2026-12-08",
+              "count": null
+            },
+            {
+              "date": "2026-12-07",
+              "count": null
+            },
+            {
+              "date": "2026-12-06",
+              "count": null
+            },
+            {
+              "date": "2026-12-05",
+              "count": null
+            },
+            {
+              "date": "2026-12-04",
+              "count": null
+            },
+            {
+              "date": "2026-12-03",
+              "count": null
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      },
+      "verification": {
+        "commit": "ea7a37c686db722599cd088f4a4ecad3a7182ccf",
+        "actionsRun": "47131999499",
+        "bankVerified": true
+      }
+    },
+    {
       "runId": "02921f49-fa39-4c7c-a1bf-eebc0790a3e4",
       "date": "2026-12-07",
       "createdAt": "2026-12-07T14:49:32.236Z",
