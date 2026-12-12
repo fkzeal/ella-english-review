@@ -6,8 +6,8 @@
   'use strict';
   const KEY='ella-account-v1',DEVICE='ella-account-installation-v1';
   const ACCOUNTS=[['ella','Ella'],['dad','爸爸'],['mom','妈妈'],['test-1','测试一'],['test-2','测试二'],['test-3','测试三']];
-  function create({storage,crypto,fetch,enabled,getBundle,applyBundle,onChange=()=>{},indexedDB=globalThis.indexedDB}){
-    let busy=false,error='',syncedAt=null,dirty=false;
+  function create({storage,crypto,fetch,enabled,getBundle,applyBundle,onChange=()=>{},isActive=()=>true,indexedDB=globalThis.indexedDB}){
+    let busy=false,error='',syncedAt=null,dirty=false,backgroundJob=null,opening=false;
     const snapshots=C.create(storage,indexedDB);
     const read=key=>{const text=storage.getItem(key);return text?JSON.parse(text):null;};
     const write=(key,value)=>storage.setItem(key,JSON.stringify(value));
@@ -23,20 +23,56 @@
       return {enabled,busy,error,dirty,account:account?{id:account.id,name:account.name}:null,syncedAt};
     }
     async function request(route,data,binding=auth()){
+      const job=backgroundJob;
+      const interrupted=()=>Object.assign(new Error('后台同步已让出，稍后继续'),{name:'BackgroundInterrupted'});
+      if(job?.cancelled||!isActive())throw interrupted();
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+      if(job)job.controller=controller;
       try{
         const response=await fetch('/api/accounts/'+route,{method:data?'POST':'GET',cache:'no-store',signal:controller.signal,
           headers:{'Content-Type':'application/json',...(binding?{Authorization:'Bearer '+binding.token,'X-Device-Id':installation()}:{})},
           ...(data?{body:JSON.stringify(data)}:{})});
         const result=await response.json();
+        if(job?.cancelled)throw interrupted();
         if(!response.ok)throw Object.assign(new Error(result.error||'云端暂时无法连接'),{status:response.status});
         return result;
       }catch(e){
+        if(job?.cancelled)throw interrupted();
         if(controller.signal.aborted||e.name==='AbortError'){
           throw Object.assign(new Error('连接超时，请稍后重试'),{name:'AbortError'});
         }
         throw e;
-      }finally{clearTimeout(timeout);}
+      }finally{clearTimeout(timeout);if(job?.controller===controller)job.controller=null;}
+    }
+    function interruptBackground(){
+      if(backgroundJob){backgroundJob.cancelled=true;backgroundJob.controller?.abort();}
+    }
+    const openKey=id=>KEY+'-open-'+id;
+    async function pendingOpen(id){
+      const marker=read(openKey(id));
+      if(!marker)return null;
+      if(!marker.cached)return marker; // Recover pre-upgrade small receipts.
+      const pending=await snapshots.get(openKey(id)+'-payload');
+      if(!pending||pending.operationId!==marker.operationId)throw new Error('宝箱领取记录尚未读取成功，请重试');
+      return pending;
+    }
+    async function rememberOpen(id,pending){
+      // Payloads may include the whole local bank; never put those in localStorage.
+      if(!indexedDB){
+        if(pending.bundle)throw new Error('浏览器暂时无法保存宝箱记录，请恢复本地存储后重试；星星仍保留');
+        write(openKey(id),pending);return;
+      }
+      await snapshots.put([[openKey(id)+'-payload',pending]]);
+      write(openKey(id),{cached:true,operationId:pending.operationId});
+    }
+    async function recoverOpen(binding,pending){
+      const response=await request('open',pending,binding);
+      const local=await S.normalize(getBundle(),{accountId:binding.id,deviceId:installation(),crypto});
+      const merged=S.merge((await snapshots.get(KEY+'-base-'+binding.id))?.bundle,local,response.bundle);
+      await applyBundle(merged);await snapshots.put([[KEY+'-base-'+binding.id,response]]);
+      write(openKey(binding.id),null);syncedAt=response.updatedAt;error='';
+      dirty=JSON.stringify(merged)!==JSON.stringify(response.bundle);
+      return response.result;
     }
     async function cache(bundle){
       const id=bundle.state.accountId||'unbound';
@@ -88,23 +124,19 @@
       }catch(e){error=e.message;throw e;}
       finally{busy=false;onChange();}
     }
-    async function sync({preferCloud=false}={}){
+    async function sync({preferCloud=false,background=false}={}){
       const binding=auth();
-      if(!enabled||!binding||busy)return false;
-      busy=true;error='';onChange();
+      if(!enabled||!binding||busy||background&&!isActive())return false;
+      busy=true;error='';backgroundJob=background?{cancelled:false,controller:null}:null;onChange();
       try{
         await snapshots.migrate();
         if(getBundle().state.accountId!==binding.id)throw new Error('本机记录所属账号与登录账号不同，请重新绑定');
         // Recover an acknowledged-but-unseen chest before sending any snapshot.
-        const pending=read(KEY+'-open-'+binding.id);
+        const pending=await pendingOpen(binding.id);
         if(pending){
           try{
-            const response=await request('open',pending,binding);
-            const local=await S.normalize(getBundle(),{accountId:binding.id,deviceId:installation(),crypto});
-            const merged=S.merge((await snapshots.get(KEY+'-base-'+binding.id))?.bundle,local,response.bundle);
-            await applyBundle(merged);await snapshots.put([[KEY+'-base-'+binding.id,response]]);
-            write(KEY+'-open-'+binding.id,null);
-          }catch(e){if(e.status===409)write(KEY+'-open-'+binding.id,null);else throw e;}
+            await recoverOpen(binding,pending);
+          }catch(e){if(e.status===409)write(openKey(binding.id),null);else throw e;}
         }
         for(let attempt=0;attempt<3;attempt++){
           const remote=await request('state',null,binding);
@@ -134,8 +166,8 @@
             await accept(saved,binding);return true;
           }catch(e){if(e.status===409&&attempt<2)continue;throw e;}
         }
-      }catch(e){error=e.name==='AbortError'?'连接超时，记录已保存在本机，将自动重试':e.message;return false;}
-      finally{busy=false;onChange();}
+      }catch(e){error=e.name==='BackgroundInterrupted'?'':e.name==='AbortError'?'连接超时，记录已保存在本机，将自动重试':e.message;return false;}
+      finally{busy=false;backgroundJob=null;onChange();}
     }
     async function prepare(result,q){
       const binding=auth();
@@ -150,17 +182,33 @@
     async function open(){
       const binding=auth();
       if(!binding)throw new Error('请先绑定账号');
-      if(!await sync())throw new Error(error||'请联网同步后再开宝箱；星星已经保存在本机');
-      busy=true;onChange();
+      if(busy||opening)throw new Error('正在处理，请稍后再试');
+      opening=true;busy=true;error='';onChange();
       try{
-        const base=await snapshots.get(KEY+'-base-'+binding.id);
-        const pending={operationId:crypto.randomUUID(),revision:base.revision};
-        write(KEY+'-open-'+binding.id,pending);
-        const response=await request('open',pending,binding);
-        await accept(response,binding);write(KEY+'-open-'+binding.id,null);
-        return response.result;
+        await snapshots.migrate();
+        if(getBundle().state.accountId!==binding.id)throw new Error('请先完成账号绑定');
+        for(let attempt=0;attempt<3;attempt++){
+          const saved=await pendingOpen(binding.id);
+          const base=await snapshots.get(KEY+'-base-'+binding.id);
+          if(saved||base){
+            const local=saved?null:await S.normalize(getBundle(),{accountId:binding.id,deviceId:installation(),crypto});
+            const pending=saved||{operationId:crypto.randomUUID(),revision:base.revision,
+              ...(JSON.stringify(local)!==JSON.stringify(base.bundle)?{bundle:local}:{})};
+            if(!saved)await rememberOpen(binding.id,pending);
+            try{
+              // One atomic request both saves newly earned stars and draws.
+              return await recoverOpen(binding,pending);
+            }catch(e){
+              if(e.status!==409||attempt===2)throw e;
+              write(openKey(binding.id),null);
+            }
+          }
+          busy=false;
+          if(!await sync())throw new Error(error||'请联网同步后再开宝箱；星星已经保存在本机');
+          busy=true;onChange();
+        }
       }catch(e){error=e.message;throw e;}
-      finally{busy=false;onChange();}
+      finally{busy=false;opening=false;onChange();}
     }
     async function logout(){
       if(!await sync())throw new Error('请先同步成功再退出，避免留下未上传记录');
@@ -205,7 +253,7 @@
         await accept(response,binding);
       }finally{busy=false;onChange();}
     }
-    return {view,login,sync,prepare,open,logout,installation,backup,localBackup,resolve,importBundle,migrateCache:()=>snapshots.migrate(),
+    return {view,login,sync,prepare,open,logout,installation,backup,localBackup,resolve,importBundle,interruptBackground,migrateCache:()=>snapshots.migrate(),
       accountStatus:()=>request('status',null,null),markDirty:()=>{dirty=true;}};
   }
   return {KEY,ACCOUNTS,create};

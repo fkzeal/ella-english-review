@@ -7,6 +7,7 @@
   const store=window.ReviewStorage.create({getItem:key=>localStorage.getItem(storageKey(key)),setItem:(key,value)=>localStorage.setItem(storageKey(key),value)},E,navigator.locks,window.indexedDB);
   const cloud=window.AccountSync.create({storage:localStorage,crypto:window.crypto,fetch:(...args)=>fetch(...args),
     enabled:location.hostname==='ella-english-review.pages.dev'&&location.protocol==='https:'&&!catPreview,
+    isActive:()=>!pageLeaving&&!document.hidden,
     getBundle:()=>({bank,state,baseline}),
     applyBundle:async bundle=>{
       if(JSON.stringify(bundle.state)===JSON.stringify(state)&&JSON.stringify(bundle.bank)===JSON.stringify(bank)&&(bundle.baseline||baseline)===baseline)return;
@@ -23,24 +24,27 @@
   let bank=E.validateBank(window.LESSON_BANK), state=E.emptyState(),page='today',level=2,system='raz';
   let selected=null,help=false,feedback=null,showTranscript=false,storageAvailable=true;
   let toastTimer=null,viewRevision=0,viewKind='page',renderedDay=null,audioManifest=window.LESSON_AUDIO||{clips:{}};
-  let catFilter='all',catCategory='all',viewerId=null,syncTimer=null,navigationEpoch=0;
+  let catFilter='all',catCategory='all',viewerId=null,syncTimer=null,navigationEpoch=0,interactionEpoch=0,bankJob=null,pageLeaving=false;
   const animatedRewards=new Set();
   const uid=()=>window.crypto?.randomUUID?.()||`reward-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const listening=window.ReviewAudio.create(window,audioManifest);
   const answerSounds=window.AnswerSounds.create(window);
   function setApp(html,kind='page'){viewRevision++;viewKind=kind;renderedDay=E.day();app.innerHTML=html;}
-  async function prepareAudio(nextBank){
+  async function prepareAudio(nextBank,signal){
     try{return window.ReviewAudio.validateManifest(audioManifest,nextBank);}catch(err){
       if(!/^https?:$/.test(location.protocol))throw Object.assign(new Error(err.message),{name:'AudioSyncError'});
     }
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+    const cancel=()=>controller.abort();
+    signal?.addEventListener('abort',cancel,{once:true});
+    if(signal?.aborted)cancel();
     try{
       const res=await fetch(new URL('audio-manifest.json',location.href),{cache:'no-store',signal:controller.signal});
       if(!res.ok)throw new Error('听力音频尚未同步，请稍后重试题库更新。');
       return window.ReviewAudio.validateManifest(await res.json(),nextBank);
     }catch(err){
       throw Object.assign(new Error('听力音频尚未同步，请稍后重试题库更新。'),{name:'AudioSyncError'});
-    }finally{clearTimeout(timeout);}
+    }finally{clearTimeout(timeout);signal?.removeEventListener('abort',cancel);}
   }
   function adoptAudio(manifest){
     if(manifest===audioManifest)return;
@@ -55,7 +59,8 @@
   }
   async function commit(next,nextBank=bank,nextBaseline=baseline,options={}) {
     if(!options.cloudWrite&&cloud.view().enabled&&state.accountId&&state.accountId!==cloud.view().account?.id)throw new Error('请重新绑定记录所属账号后继续。');
-    const manifest=nextBank===bank?audioManifest:await prepareAudio(nextBank);
+    const manifest=nextBank===bank?audioManifest:await prepareAudio(nextBank,options.backgroundSignal);
+    if(options.backgroundSignal?.aborted)return;
     try{await store.write({bank:nextBank,state:next,baseline:nextBaseline},options);}
     catch(err){
       storageAvailable=false;
@@ -68,7 +73,7 @@
   }
   function scheduleSync(){
     if(!cloud.view().account)return;
-    clearTimeout(syncTimer);syncTimer=setTimeout(()=>run(()=>cloud.sync()),1000);
+    clearTimeout(syncTimer);syncTimer=setTimeout(()=>run(()=>cloud.sync({background:true}),undefined,{background:true}),2000);
   }
   function updateAccountStatus(){
     const el=document.getElementById('account-status');if(!el)return;
@@ -147,30 +152,43 @@
   }
   function starterLesson(){return bank.lessons.find(l=>l.status==='ready'&&!(bank.batches||[]).some(b=>b.items.some(i=>i.lessonId===l.id)));}
   async function syncLearning(){const next=clone();E.syncBatches(bank,next);const changed=JSON.stringify(next)!==JSON.stringify(state);if(changed)await commit(next);return changed;}
-  async function refreshBank(repaint=true){
+  async function refreshBank(repaint=true,{localOnly=false,background=false}={}){
     const revision=viewRevision;
     if(pendingBank&&(!state.session||state.session.index>=state.session.items.length)){
+      const pendingController=background&&/^https?:$/.test(location.protocol)?new AbortController():null;
+      if(pendingController)bankJob=pendingController;
       try{
         const incoming=pendingBank,merged=E.mergeBank(bank,incoming),next=clone();E.syncBatches(merged,next);
-        await commit(next,merged,JSON.stringify(incoming));pendingBank=null;
+        if(localOnly){
+          // Applying an update during Start/Finish must not fetch missing audio.
+          try{window.ReviewAudio.validateManifest(audioManifest,merged);}catch{return;}
+        }
+        await commit(next,merged,JSON.stringify(incoming),{backgroundSignal:pendingController?.signal});
+        if(pendingController?.signal.aborted)return;
+        pendingBank=null;
         if(repaint&&revision===viewRevision)render();
-      }catch(err){toast(err.message||'题库暂未同步，继续使用已保存的内容。');return;}
+      }catch(err){if(!pendingController?.signal.aborted)toast(err.message||'题库暂未同步，继续使用已保存的内容。');return;}
+      finally{if(bankJob===pendingController)bankJob=null;}
     }
-    if(!/^https?:$/.test(location.protocol))return;
+    if(localOnly||!/^https?:$/.test(location.protocol))return;
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+    if(background)bankJob=controller;
     try{
       const res=await fetch(new URL('question-bank.json',location.href),{cache:'no-store',signal:controller.signal});
       if(!res.ok)throw new Error('题库连接未成功');
       const incoming=E.validateBank(await res.json());
+      if(controller.signal.aborted)return;
       if(JSON.stringify(incoming)===baseline&&(bank.revision||0)>=(incoming.revision||0))return;
       if(state.session&&state.session.index<state.session.items.length){pendingBank=incoming;return;}
       const merged=E.mergeBank(bank,incoming),next=clone();
       E.validateState(next,merged);E.syncBatches(merged,next);
       const newBaseline=JSON.stringify(incoming);
-      await commit(next,merged,newBaseline);pendingBank=null;
+      await commit(next,merged,newBaseline,{backgroundSignal:controller.signal});
+      if(controller.signal.aborted)return;
+      pendingBank=null;
       if(repaint&&revision===viewRevision)render();toast('最新题库已同步，答题记录保留。');
-    }catch(err){toast('在线题库暂未同步，继续使用已保存的内容。');}
-    finally{clearTimeout(timeout);}
+    }catch(err){if(!background||!controller.signal.aborted)toast('在线题库暂未同步，继续使用已保存的内容。');}
+    finally{clearTimeout(timeout);if(bankJob===controller)bankJob=null;}
   }
   function stopAudio(){listening.stop();answerSounds.stop();}
   function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric'});}
@@ -195,7 +213,7 @@
     return `<div class="cat-cheer" data-kitten="${kitten.coat}">${snowCat('cheer-cat',kitten)}<div><span class="cheer-label">${kitten.name}来给你加油啦</span><strong>${result.help?'我们一起找到答案啦！':kitten.phrase}</strong><span>${result.help?'下次试着自己想一想，慢慢来。':'把这个小发现，放进口袋里。'}</span></div><div class="snow-confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--i:${i};--x:${(i*29)%100}%;--spin:${i%2?180:-210}deg">${i%3?'✦':'♥'}</i>`).join('')}</div></div>`;
   }
   function layoutWarning(){return (catPreview?'<div class="cat-preview-tools"><div><strong>动画试玩</strong><span>使用独立的演示进度</span></div><div><button data-action="preview-full">全对结算 +1星</button><button data-action="preview-half">答对8/10 +半星</button><button data-action="preview-low">答对7/10 无星星</button><button data-action="preview-ready">攒满三颗星</button></div><a href="./">进入正常练习 ↗</a></div>':'')+(!storageAvailable?'<div class="banner warning">记录未能保存，已保护原始数据。请到「家长题库」导出原始记录或恢复有效备份，再继续练习。</div>':'');}
-  function navigate(p){navigationEpoch++;stopAudio();page=p;selected=null;help=false;feedback=null;showTranscript=false;render();window.scrollTo({top:0,behavior:'instant'});}
+  function navigate(p){interruptBackground();navigationEpoch++;stopAudio();page=p;selected=null;help=false;feedback=null;showTranscript=false;render();window.scrollTo({top:0,behavior:'instant'});}
   function setNav(){
     const parent=!['today','collection'].includes(page);
     document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.hasAttribute('data-parent-entry')?parent:el.dataset.page===page));
@@ -302,7 +320,7 @@
     if(state.session&&state.session.index<state.session.items.length){resume();return;}
     if(starting)return;
     starting=true;const revision=viewRevision;
-    try{await refreshBank(false);}finally{starting=false;}
+    try{await refreshBank(false,{localOnly:true});}finally{starting=false;}
     await syncLearning();
     if(revision!==viewRevision)return;
     const active=E.activePoints(bank,state),preview=!active.length&&!Object.keys(state.batchReceipts||{}).length;
@@ -361,6 +379,8 @@
       ${shown.passage?`<div class="passage" lang="en">${esc(shown.passage)}</div>`:''}<h2>${esc(shown.prompt)}</h2><div class="options">${options.map((o,i)=>`<button class="option ${selected===o.index?'selected':''} ${feedback?(o.index===shown.answer?'correct':o.index===feedback.selected?'wrong':''):''}" data-action="select" data-option="${o.index}" ${feedback?'disabled':''}><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(o.text)}</span>${feedback&&o.index===shown.answer?'<span style="margin-left:auto">✓</span>':''}</button>`).join('')}</div>
       ${feedback?`<div class="feedback ${!feedback.correct?'wrong':''}" role="status">${feedback.correct?encouragement(feedback,t.index):''}<strong>${feedback.correct?(feedback.help?'答对了，这次借助了提示':'答对了！'):'没关系，我们一起看看为什么。'}</strong><p>${esc(shown.explanation)}</p>${referenceView(shown,!feedback.correct)}</div>`:''}
       <div class="quiz-actions">${feedback?`<span class="note">看懂原因后，再继续。</span><button class="button" data-action="next">${t.index===t.items.length?'查看本组结果':'下一题 →'}</button>`:t.transcriptHints?.[shown.id]?`<span class="note">已查看听力文本，本题计为使用提示。</span><span class="note">点击选项，立即查看结果。</span>`:`<label class="check"><input type="checkbox" id="help-check" ${help?'checked':''}>这题用了提示或家长帮助</label><span class="note">点击选项，立即查看结果。</span>`}</div></div><p class="note" style="margin-top:16px">不计时，慢慢想。每个答案都会保存。</p></div>`,'quiz');
+    const upcoming=t.items.slice(feedback?t.index:t.index+1).map(id=>bank.questions.find(q=>q.id===id)).find(q=>q?.type==='listening');
+    listening.preload?.([shown,upcoming].filter(q=>q?.type==='listening').map(q=>q.audioText));
   }
   function seeded(id,d,n){let hash=2166136261;for(const c of id+d+n)hash=Math.imul(hash^c.charCodeAt(0),16777619);hash^=hash>>>16;hash=Math.imul(hash,0x7feb352d);hash^=hash>>>15;return (hash>>>0)/4294967296;}
   function scrollAnswerReview(){
@@ -417,9 +437,13 @@
     const canContinue=E.plan(bank,state,{flexible:true}).length>0;
     const coverage=E.coverageSummary(bank,state);
     const first=t.planVersion?t.results.filter(r=>r.firstCheck).length:null;
-    const group=first===null?'':`本组新检查 ${first} 个考点，回顾 ${total-first} 个。`;
+    const newQuestions=t.results.filter(r=>r.selectionReason==='question').length;
+    const profile=E.learningProfile(bank,state);
+    const unseenQuestions=[...profile.targets.values()].reduce((n,target)=>n+target.questions.filter(q=>!profile.questionStats.has(q.id)).length,0);
+    const group=first===null?'':`本组新检查 ${first} 个考点，另做 ${newQuestions} 道新题，回顾 ${total-first-newQuestions} 个。`;
     const message=group+(canContinue?(coverage.unseen?
-      `还有 ${coverage.unseen} 个已学考点未检查，下一组继续探索，适时巩固薄弱内容。`:
+      `还有 ${coverage.unseen} 个已学考点未检查，下一组优先探索没练过的内容。`:
+      unseenQuestions?`考点都检查过啦！还有 ${unseenQuestions} 道题没做过，下一组先练新题。`:
       '已学考点都检查过啦！接着巩固薄弱内容，或温习熟悉的内容。'):'本组已保存，可以返回首页。');
     setApp(layoutWarning()+`<div class="quiz"><div class="card summary club-summary"><div class="eyebrow">A LITTLE EFFORT, A LITTLE MAGIC</div><h1>小探险完成啦！</h1><div class="summary-score"><span class="score">${t.results.filter(r=>r.correct).length}<small> / ${total}</small></span><div>题答对了<br><span class="muted">${ind} 题独立答对</span></div></div>${rewardView(true,fresh)}<p class="note">${message}</p><div class="actions summary-actions">${canContinue?'<button class="button" data-action="start">再练一组 →</button>':''}<button class="button secondary" data-action="finish">回到首页</button></div></div></div>`,'summary');
   }
@@ -516,10 +540,7 @@
       d.oncancel=e=>{e.preventDefault();finish(false);};d.showModal();
     });
   }
-  async function play(text,slow=false){
-    const revision=viewRevision,manifest=await prepareAudio(bank);
-    if(revision!==viewRevision)return;
-    adoptAudio(manifest);
+  function play(text,slow=false){
     const status=document.getElementById('audio-status');
     const tell=msg=>{if(status)status.textContent=msg;else toast(msg);};
     listening.play(text,{slow,tell});
@@ -531,8 +552,14 @@
   // Serialize local actions; each persistent write also checks the shared revision
   // under a Web Lock, so another tab can never silently overwrite this session.
   let queue=Promise.resolve();
-  function run(task,revision){
+  function interruptBackground(){
+    interactionEpoch++;cloud.interruptBackground();bankJob?.abort();
+  }
+  function run(task,revision,{background=false}={}){
+    if(!background)interruptBackground();
+    const epoch=interactionEpoch;
     const execute=async()=>{
+      if(background&&(pageLeaving||document.hidden||epoch!==interactionEpoch))return;
       if(store.changed()){adopt(store.read());storageAvailable=true;render();toast('记录已从另一个页面同步，请再操作一次。');return;}
       if(revision!==undefined&&revision!==viewRevision)return;
       await task();
@@ -544,14 +571,21 @@
     const target=event.target.closest('[data-action]');if(!target||target.disabled)return;
     const el={dataset:{...target.dataset}},revision=viewRevision;
     const action=el.dataset.action;
+    // Audio keeps the actual click gesture and never waits behind cloud requests.
+    if(['play','test-audio','stop-audio'].includes(action)){
+      interruptBackground();
+      if(action==='stop-audio'){stopAudio();const status=document.getElementById('audio-status');if(status)status.textContent='已停止，可以重新播放。';}
+      else play(action==='test-audio'?window.ReviewAudio.DEMO_TEXT:bank.questions.find(q=>q.id===el.dataset.id)?.audioText,el.dataset.speed==='slow');
+      return;
+    }
     if(['start','practice','lesson-practice','resume','resume-account','select','submit'].includes(action))answerSounds.prime();
-    const pending=['start','practice','lesson-practice','select'].includes(action);
+    const pending=['start','practice','lesson-practice','select','next','finish','end','open-chest'].includes(action);
     const controls=pending?Array.from(target.closest('.options')?.querySelectorAll?.('.option')||[target]):[];
     const enabled=controls.filter(control=>!control.disabled),label=target.innerHTML;
     if(pending){
       for(const control of enabled)control.disabled=true;
       target.classList?.add('is-pending');target.setAttribute?.('aria-busy','true');
-      if(action!=='select')target.textContent='正在准备题目…';
+      if(action!=='select')target.textContent=action==='open-chest'?'正在领取猫咪…':['finish','end'].includes(action)?'正在保存…':action==='next'?'正在继续…':'正在准备题目…';
     }
     return run(async()=>{
     const action=el.dataset.action;
@@ -582,12 +616,9 @@
     else if(action==='submit')await submit();
     else if(action==='next')nextQuestion();
     else if(action==='pause'){feedback=null;stopAudio();render();scheduleSync();}
-    else if(action==='finish'){const next=clone();next.session=null;await commit(next);feedback=null;render();await refreshBank();}
-    else if(action==='end'&&await ask('结束这组练习？','已完成的作答和复习安排都会保留，未答题目不计入结果。')){const next=clone();next.session=null;await commit(next);render();await refreshBank();}
+    else if(action==='finish'){const next=clone();next.session=null;await commit(next);feedback=null;render();await refreshBank(true,{localOnly:true});}
+    else if(action==='end'&&await ask('结束这组练习？','已完成的作答和复习安排都会保留，未答题目不计入结果。')){const next=clone();next.session=null;await commit(next);render();await refreshBank(true,{localOnly:true});}
     else if(action==='transcript'){await rememberHelp(true,true);if(revision===viewRevision){showTranscript=true;renderQuiz();}}
-    else if(action==='play')await play(bank.questions.find(q=>q.id===el.dataset.id).audioText,el.dataset.speed==='slow');
-    else if(action==='stop-audio'){stopAudio();const status=document.getElementById('audio-status');if(status)status.textContent='已停止，可以重新播放。';}
-    else if(action==='test-audio')await play(window.ReviewAudio.DEMO_TEXT,el.dataset.speed==='slow');
     else if(action==='refresh-bank'){if(location.protocol==='file:')toast('本地单文件无法联网同步；请使用部署网址或导入更新包。');else await refreshBank();}
     else if(action==='export-bank')download('温故-题库.json',bank);
     else if(action==='export-state')download(`温故-完整备份-${E.day()}.json`,{kind:'lesson-loop-backup',version:1,exportedAt:new Date().toISOString(),bank,state});
@@ -706,21 +737,28 @@
     }catch(err){storageAvailable=err.name==='AudioSyncError';toast(err.message||'原始记录已保护，请先导出或恢复备份。');}
     render();
     if(storageAvailable&&cloud.view().enabled){
-      if(cloud.view().account)await cloud.sync();
+      if(cloud.view().account)scheduleSync();
       else showAccountDialog();
     }
     if(catPreview&&state.session?.index===state.session?.items.length)renderSummary();
-    if(storageAvailable)await refreshBank();
+    if(storageAvailable)setTimeout(()=>run(tick,undefined,{background:true}),2500);
   }
   queue=boot();
   async function tick(){
+    const epoch=interactionEpoch;
     const changed=await syncLearning();
     if(viewKind==='page'&&(changed||renderedDay!==E.day()))render();
-    await refreshBank(viewKind==='page');
-    await cloud.sync();
+    await refreshBank(viewKind==='page',{background:true});
+    if(epoch===interactionEpoch)await cloud.sync({background:true});
   }
   window.addEventListener('storage',event=>{if(event.key===STORE||event.key===null)run(async()=>{});});
-  window.addEventListener('online',()=>run(()=>cloud.sync()));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)run(tick);else run(()=>cloud.sync());});
-  setInterval(()=>run(tick),120000);
+  window.addEventListener('online',()=>run(tick,undefined,{background:true}));
+  window.addEventListener('beforeunload',()=>{pageLeaving=true;interruptBackground();});
+  window.addEventListener('pagehide',()=>{pageLeaving=true;interruptBackground();});
+  window.addEventListener('pageshow',event=>{pageLeaving=false;if(event.persisted)run(tick,undefined,{background:true});});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)interruptBackground();
+    else run(tick,undefined,{background:true});
+  });
+  setInterval(()=>run(tick,undefined,{background:true}),120000);
 })();

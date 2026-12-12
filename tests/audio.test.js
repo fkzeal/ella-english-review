@@ -110,3 +110,13 @@ test('browser playback permission errors invite a tap instead of hiding the erro
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(h.messages.at(-1),/再次点击/);assert.equal(h.spoken.length,0);assert.equal(h.timers.size,0);
 });
+test('preloads at most two clips and reuses them for immediate normal/slow playback without stale callbacks',()=>{
+  const h=harness(),texts=Object.keys(manifest.clips).slice(0,3);
+  h.player.preload(texts);assert.equal(h.media.length,2);
+  h.play(texts[0]);assert.equal(h.media.length,2);
+  const clip=h.media[0],oldEnd=clip.onended;
+  h.play(texts[0],true);assert.equal(h.media.length,2);assert.equal(clip.playbackRate,.82);
+  const count=h.messages.length;oldEnd();assert.equal(h.messages.length,count);
+  h.player.stop();assert.equal(clip.paused,true);assert.equal(clip.currentTime,0);
+  h.player.preload([texts[2]]);assert.equal(h.media.length,3);assert.equal(clip.src,'');
+});

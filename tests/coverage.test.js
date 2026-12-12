@@ -35,19 +35,19 @@ test('ten is the default; consecutive all-correct groups cover twenty distinct t
   answerGroup(b,s,second);assert.equal(E.coverageSummary(b,s,today).checked,20);
   assert.equal(plan(b,s).entries.filter(x=>x.reason==='first').length,10);
 });
-test('an error completes first screening and is retested with an unused variant after other targets',()=>{
-  const {b,s}=fixture(),first=plan(b,s);answerGroup(b,s,first,0);
+test('after all targets are screened, an error is retested with an unused variant after other targets',()=>{
+  const {b,s}=fixture(10),first=plan(b,s);answerGroup(b,s,first,0);
   assert.equal(E.coverageSummary(b,s,today).checked,10);assert.equal(E.coverageSummary(b,s,today).weak,1);
   const key=first.entries[0].targetKey,second=plan(b,s),retest=second.entries.find(x=>x.targetKey===key);
-  assert(retest);assert.equal(retest.reason,'reinforce');assert.notEqual(retest.questionId,first.items[0]);
-  assert(second.entries.some(x=>x.reason==='first'));
+  assert(retest);assert.equal(retest.reason,'question');assert.notEqual(retest.questionId,first.items[0]);
+  assert(second.entries.every(x=>x.reason==='question'));
   assert.equal(s.units[E.unitKey(b.questions.find(q=>q.id===first.items[0]))].due,E.plusDay(today,1));
 });
 test('a last-question error is placed only after at least four other targets in the next frozen group',()=>{
-  const {b,s}=fixture(),first=plan(b,s);answerGroup(b,s,first,9);
+  const {b,s}=fixture(10),first=plan(b,s);answerGroup(b,s,first,9);
   const second=plan(b,s),key=first.entries[9].targetKey;
   const index=second.entries.findIndex(x=>x.targetKey===key);
-  assert(index>=4,index);assert.equal(second.entries[index].reason,'reinforce');
+  assert(index>=4,index);assert.equal(second.entries[index].reason,'question');
   assert.equal(new Set(second.entries.map(x=>x.targetKey)).size,10);
 });
 test('same-group retries, three same-day attempts and passed-today targets yield to first screening',()=>{
@@ -60,19 +60,19 @@ test('same-group retries, three same-day attempts and passed-today targets yield
   for(const id of first.items.slice(1))E.grade(b,s,id,0,false,today);
   const next=plan(b,s);assert(next.entries.every(x=>x.reason==='first'));
 });
-test('due errors can get more than one slot from a single course without fixed course quotas',()=>{
+test('overdue errors wait while untested targets remain',()=>{
   const {b,s}=fixture();
   for(const q of b.questions.filter(q=>q.id.endsWith('-0')).slice(0,8))E.grade(b,s,q.id,1,false,E.plusDay(today,-1));
-  const group=plan(b,s);assert(group.entries.filter(x=>x.reason==='reinforce').length>=2);
-  assert(group.entries.some(x=>x.reason==='first'));
+  const group=plan(b,s);assert.equal(group.items.length,10);
+  assert(group.entries.every(x=>x.reason==='first'));
 });
-test('long-overdue reviews get opportunities but cannot consume every slot while targets remain unseen',()=>{
+test('even long-overdue reviews cannot preempt any of the remaining unseen targets',()=>{
   const {b,s}=fixture();
   for(const q of b.questions.filter(q=>q.id.endsWith('-0')).slice(0,20)){
     E.grade(b,s,q.id,0,false,'2026-10-01');s.units[E.unitKey(q)].due='2026-10-02';
   }
   E.syncUnits(b,s,today);const group=plan(b,s);
-  assert(group.entries.some(x=>x.reason==='review'));assert(group.entries.some(x=>x.reason==='first'));
+  assert.equal(group.items.length,10);assert(group.entries.every(x=>x.reason==='first'));
 });
 test('same-day extra correct answers do not erase distinct-day mastery; error or help does',()=>{
   const {b,s}=fixture(),id=b.questions[0].id,q=b.questions[0];
@@ -116,7 +116,7 @@ test('a same-target new variant never creates a new uncovered target; new target
 });
 test('all screened targets remain available for voluntary warmup and future dates stay inactive',()=>{
   const {b,s}=fixture(5);
-  for(const q of b.questions.filter(q=>q.id.endsWith('-0')))E.grade(b,s,q.id,0,false,today);
+  for(const q of b.questions)E.grade(b,s,q.id,0,false,today);
   const next=plan(b,s);assert.equal(next.items.length,5);assert(next.entries.every(x=>x.reason==='warmup'));
   E.setModuleDate(b,s,'lesson','rg',E.plusDay(today,3),today);
   assert.equal(plan(b,s).items.length,0);
@@ -133,4 +133,59 @@ test('coverage excludes QA and preview, deduplicates sync IDs and remains correc
   assert.equal(E.coverageSummary(merged.bank,merged.state,today).checked,2);
   merged.state.history.push({...merged.state.history[0]});
   assert.equal(E.learningProfile(merged.bank,merged.state,today).attempts.length,2);
+});
+test('hundreds of backlogged questions: twenty consecutive groups complete targets then questions before repeating any item',()=>{
+  const {b}=fixture(120),template=b.lessons[0],point=b.points[0];
+  b.lessons=[];b.points=[];
+  for(let i=0;i<12;i++){
+    const id='course-'+i,targets=template.learningTargets.slice(i*10,i*10+10);
+    b.lessons.push({...template,id,number:i+1,learningTargets:targets});
+    b.points.push({...point,id:'point-'+i,lessonId:id});
+    for(const target of targets)for(const id of target.questionIds)b.questions.find(q=>q.id===id).pointId='point-'+i;
+  }
+  E.validateBank(b);const s=E.emptyState();E.syncBatches(b,s,today);
+  // Two old familiar courses have the highest overdue score, including errors.
+  for(const q of b.questions.slice(0,40)){
+    for(const date of ['2026-09-01','2026-09-02'])E.grade(b,s,q.id,q.answer,false,date);
+    s.units[E.unitKey(q)].due='2026-09-03';
+  }
+  E.grade(b,s,b.questions[0].id,1,false,'2026-09-03');
+  const targetSet=new Set(),questionSet=new Set(s.history.map(h=>h.questionId));
+  for(let group=0;group<20;group++){
+    const next=plan(b,s);
+    assert.equal(next.items.length,10);
+    assert(next.entries.every(x=>x.reason===(group<10?'first':'question')));
+    const courses=next.items.map(id=>b.points.find(p=>p.id===b.questions.find(q=>q.id===id).pointId).lessonId);
+    assert.equal(new Set(courses).size,10,'spread every group over the ten unpractised courses');
+    for(const entry of next.entries){
+      assert(!questionSet.has(entry.questionId),'never repeat an old question while first-pass backlog remains');
+      questionSet.add(entry.questionId);
+      if(group<10){assert(!targetSet.has(entry.targetKey));targetSet.add(entry.targetKey);}
+    }
+    answerGroup(b,s,next);
+  }
+  assert.equal(targetSet.size,100);assert.equal(questionSet.size,240);
+  assert.equal(E.coverageSummary(b,s,today).unseen,0);
+  assert(plan(b,s).entries.some(x=>x.reason==='reinforce'),'interval review resumes after the complete first pass');
+});
+test('a partially filled first-pass group stays short instead of padding with old items',()=>{
+  const {b,s}=fixture(12);
+  answerGroup(b,s,plan(b,s));
+  const next=plan(b,s);
+  assert.equal(next.items.length,2);assert(next.entries.every(x=>x.reason==='first'));
+  answerGroup(b,s,next);
+  assert(plan(b,s).entries.every(x=>x.reason==='question'));
+});
+test('high independent accuracy lowers priority after screening, and a fresh error or help removes that weight',()=>{
+  const {b,s}=fixture(12);
+  for(const q of b.questions)E.grade(b,s,q.id,q.answer,false,'2026-10-01');
+  const easyKey=E.targetKeys(b).get(b.questions[0].id);
+  assert(E.learningProfile(b,s,today).targets.get(easyKey).highAccuracy);
+  // Two variants correct for target 0; other targets have only one recent success.
+  for(let i=1;i<12;i++)E.grade(b,s,`q-${i}-0`,1,false,'2026-10-02');
+  const group=plan(b,s);
+  assert(!group.entries.some(x=>x.targetKey===easyKey));
+  E.grade(b,s,b.questions[0].id,0,true,'2026-10-02');
+  assert(!E.learningProfile(b,s,today).targets.get(easyKey).highAccuracy);
+  assert(plan(b,s).entries.some(x=>x.targetKey===easyKey));
 });

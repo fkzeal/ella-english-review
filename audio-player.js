@@ -24,13 +24,28 @@
   }
   function create(env,manifest){
     let ticket=0,audio=null,timer=null,pauseTimer=null,voiceCleanup=null,utterance=null;
+    const pool=new Map();
     const later=env.setTimeout.bind(env),clear=env.clearTimeout.bind(env);
+    const validFile=file=>/^audio\/[a-f0-9]{24}\.mp3$/.test(file)||/^data:audio\/mpeg;base64,/.test(file);
+    function preload(texts){
+      if(!env.Audio)return;
+      const files=[...new Set(texts.map(text=>manifest.clips?.[text]?.file).filter(file=>file&&validFile(file)))].slice(0,2);
+      for(const [file,clip] of pool)if(!files.includes(file)&&clip!==audio){
+        clip.pause();clip.removeAttribute('src');clip.load();pool.delete(file);
+      }
+      for(const file of files)if(!pool.has(file)&&pool.size<2){
+        try{const clip=new env.Audio(file);clip.preload='auto';pool.set(file,clip);clip.load();}catch{}
+      }
+    }
     function stop(){
       ticket++;clear(timer);clear(pauseTimer);
       if(voiceCleanup){voiceCleanup();voiceCleanup=null;}
       if(audio){
         audio.onended=audio.onerror=audio.onplaying=null;
-        audio.pause();audio.removeAttribute('src');audio.load();audio=null;
+        audio.pause();
+        if([...pool.values()].includes(audio)){try{audio.currentTime=0;}catch{}}
+        else {audio.removeAttribute('src');audio.load();}
+        audio=null;
       }
       if(env.speechSynthesis)env.speechSynthesis.cancel();
       utterance=null;
@@ -84,11 +99,14 @@
       const fallback=()=>{
         if(!valid()||fellBack)return;
         fellBack=true;clear(timer);
-        if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio.removeAttribute('src');audio.load();audio=null;}
+        if(audio){
+          for(const [file,clip] of pool)if(clip===audio)pool.delete(file);
+          audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio.removeAttribute('src');audio.load();audio=null;
+        }
         deviceSpeech();
       };
       try{
-        audio=new env.Audio(clip.file);audio.preload='auto';
+        audio=pool.get(clip.file)||new env.Audio(clip.file);audio.preload='auto';
         audio.playbackRate=slow?.82:1;
         audio.preservesPitch=true;audio.webkitPreservesPitch=true;
         audio.onplaying=()=>{if(valid()){clear(timer);report(slow?'正在慢速播放…':'正在播放听力…');timer=later(fallback,90000);}};
@@ -105,8 +123,8 @@
         });
       }catch{fallback();}
     }
-    function updateManifest(next){stop();manifest=next;}
-    return {play,stop,updateManifest};
+    function updateManifest(next){stop();preload([]);manifest=next;}
+    return {play,stop,preload,updateManifest};
   }
   return {create,chooseVoice,validateManifest,DEMO_TEXT};
 });

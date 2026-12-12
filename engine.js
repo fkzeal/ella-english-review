@@ -333,13 +333,17 @@
       return true;
     }).sort((a,c)=>a.row.day.localeCompare(c.row.day)||
       (a.row.occurredAt&&c.row.occurredAt?a.row.occurredAt.localeCompare(c.row.occurredAt):a.index-c.index));
-    const lastLesson=new Map();
+    const lastLesson=new Map(),lessonToday=new Map();
     for(const {row} of history){
       const q=all.get(row.questionId),targetKey=keys.get(q.id),entry={...row,index:attempts.length,targetKey};
       attempts.push(entry);
       if(targets.has(targetKey))targets.get(targetKey).rows.push(entry);
       if(skills.has(skillKey(q)))skills.get(skillKey(q)).rows.push(entry);
-      const p=points.get(q.pointId);if(p)lastLesson.set(p.lessonId,entry.index);
+      const p=points.get(q.pointId);
+      if(p){
+        lastLesson.set(p.lessonId,entry.index);
+        if(row.day===today)lessonToday.set(p.lessonId,(lessonToday.get(p.lessonId)||0)+1);
+      }
       const stats=questionStats.get(q.id)||{count:0,last:-1};stats.count++;stats.last=entry.index;questionStats.set(q.id,stats);
     }
     for(const skill of skills.values()){
@@ -361,8 +365,13 @@
       t.checked=Boolean(t.rows.length);
       t.passedToday=Boolean(t.last?.day===today&&t.last.correct&&!t.last.help);
       t.stable=[...t.skills].every(key=>skills.get(key).stable);
+      const recent=t.rows.slice(-8),independent=h=>h.correct&&!h.help;
+      // This is a selection weight, not a claim of spaced, long-term mastery.
+      // A fresh error/help immediately removes it, even after many old successes.
+      t.highAccuracy=recent.length>=2&&recent.filter(independent).length/recent.length>=.8&&
+        recent.slice(-2).every(independent)&&![...t.skills].some(key=>skills.get(key).weak);
     }
-    return {keys,targets,skills,attempts,questionStats,lastLesson,skillKey};
+    return {keys,targets,skills,attempts,questionStats,lastLesson,lessonToday,skillKey};
   }
   function coverageSummary(b,s,today=day()){
     const p=learningProfile(b,s,today),targets=[...p.targets.values()];
@@ -373,10 +382,13 @@
   function coveragePlan(b,s,{today=day(),size=s.settings.size,lessonId=null,rng=Math.random}={}){
     const p=learningProfile(b,s,today),targets=[...p.targets.values()].filter(t=>!lessonId||t.lessonId===lessonId);
     const unseen=targets.filter(t=>!t.checked).length;
+    // Complete the first pass before resuming interval reviews. This is a hard
+    // queue boundary: even months of overdue/error weight cannot jump it.
+    const phase=unseen?'first':targets.some(t=>t.questions.some(q=>!p.questionStats.has(q.id)))?'question':'review';
     const recent=p.attempts.slice(-Math.max(1,size)),firstIndexes=new Set(targets.map(t=>t.rows[0]?.index));
     const repeatPressure=recent.length?1-recent.filter(h=>firstIndexes.has(h.index)).length/recent.length:0;
-    const points=new Map(b.points.map(v=>[v.id,v])),items=[],entries=[],usedTargets=new Set(),usedUnits=new Set(),usedMaterial=new Set();
-    const lessonPicked=new Map(),chosenFirst=new Set();
+    const items=[],entries=[],usedTargets=new Set(),usedUnits=new Set(),usedMaterial=new Set();
+    const lessonPicked=new Map();
     const material=q=>q.type==='reading'?q.passage?.trim():q.type==='listening'?q.audioText?.trim():null;
     const record=q=>q.reviewUnit?s.units?.[unitKey(q)]:s.points[q.pointId];
     const isBlocked=q=>usedUnits.has(unitKey(q))||Boolean(material(q)&&usedMaterial.has(`${q.type}:${material(q)}`));
@@ -386,19 +398,27 @@
       const due=r?.due||s.learningDates?.[q.pointId]||today,overdue=due<=today?daysBetween(due,today):0;
       const learned=s.learningDates?.[q.pointId]||today,wait=daysBetween(learned,today);
       const stats=p.questionStats.get(q.id)||{count:0,last:-1};
+      if(phase==='first'&&t.checked||phase==='question'&&stats.count)return null;
+      const intervening=new Set();
+      if(skill.weak&&last.day===today){
+        for(const h of p.attempts.slice(last.index+1))if(h.targetKey!==t.key)intervening.add(h.targetKey);
+        for(const key of usedTargets)if(key!==t.key)intervening.add(key);
+      }
+      const lastGroup=s.session;
+      const unfinishedSame=lastGroup&&lastGroup.index<lastGroup.items.length&&lastGroup.items.some(id=>p.keys.get(id)===t.key);
+      const retryBlocked=skill.weak&&last.day===today&&(intervening.size<4||t.todayCount>=3||unfinishedSame);
       let reason,score;
       if(!t.checked){
         reason='first';score=100+Math.min(60,wait*3)+20*unseen/Math.max(1,targets.length)+25*repeatPressure;
+      }else if(phase==='question'){
+        if(retryBlocked&&!allowWarmup)return null;
+        reason='question';score=80+Math.min(60,wait*3)+(skill.weak?30:0);
       }else if(t.passedToday){
         if(!allowWarmup)return null;reason='warmup';score=-100-t.todayCount*8;
       }else if(skill.weak){
         const sameDay=last.day===today;
-        const intervening=new Set(p.attempts.slice(last.index+1).filter(h=>h.targetKey!==t.key).map(h=>h.targetKey));
-        for(const key of usedTargets)if(key!==t.key)intervening.add(key);
-        const lastGroup=s.session;
         // A failed item is never inserted back into its own unfinished group.
-        const unfinishedSame=lastGroup&&lastGroup.index<lastGroup.items.length&&lastGroup.items.some(id=>p.keys.get(id)===t.key);
-        if(sameDay&&(intervening.size<4||t.todayCount>=3||unfinishedSame)){
+        if(retryBlocked){
           if(!allowWarmup)return null;reason='warmup';score=-150-t.todayCount*8;
         }else{
           reason='reinforce';
@@ -416,8 +436,11 @@
       }
       // Prefer less-used, older variants within the required target/skill;
       // a different skill is not a substitute for the skill that was failed.
+      const easy=Boolean(t.highAccuracy&&last&&!skill.weak);
+      if(easy)score-=120;
+      else if(last?.correct&&!last.help)score-=30;
       const sameAsLast=last?.questionId===q.id;
-      return {q,t,reason,score,stats,sameAsLast,overdue};
+      return {q,t,reason,score,stats,sameAsLast,overdue,easy};
     }
     while(items.length<size){
       let candidates=[];
@@ -430,23 +453,21 @@
         }
       }
       if(!candidates.length)break;
-      // No sequence of urgent reviews may silently starve the first-check queue.
-      if(items.length===size-1&&!chosenFirst.size&&candidates.some(c=>c.reason==='first')){
-        candidates=candidates.filter(c=>c.reason==='first');
-      }
-      candidates.sort((a,c)=>c.score-a.score||
-        (lessonPicked.get(a.t.lessonId)||0)-(lessonPicked.get(c.t.lessonId)||0)||
+      // Carry course load across every group today; overdue points must not
+      // repeatedly beat whole courses that have not had a turn. Proven easy
+      // targets wait behind useful work even in a less-practised course.
+      const load=c=>(p.lessonToday.get(c.t.lessonId)||0)+(lessonPicked.get(c.t.lessonId)||0);
+      candidates.sort((a,c)=>Number(a.easy)-Number(c.easy)||load(a)-load(c)||c.score-a.score||
         (p.lastLesson.get(a.t.lessonId)??-1)-(p.lastLesson.get(c.t.lessonId)??-1)||
         Number(a.sameAsLast)-Number(c.sameAsLast)||a.stats.count-c.stats.count||a.stats.last-c.stats.last||
         a.q.id.localeCompare(c.q.id));
       const {q,t,reason}=candidates[0];
       items.push(q.id);usedTargets.add(t.key);usedUnits.add(unitKey(q));
       if(material(q))usedMaterial.add(`${q.type}:${material(q)}`);
-      if(reason==='first')chosenFirst.add(t.key);
       lessonPicked.set(t.lessonId,(lessonPicked.get(t.lessonId)||0)+1);
       entries.push({questionId:q.id,targetKey:t.key,reason});
     }
-    return {version:1,items,entries};
+    return {version:2,items,entries};
   }
   function plan(b,s,{today=day(),size=s.settings.size,practice=false,lessonId=null,preview=false,rng=Math.random,
     flexible=false,openPractice=false,repeat=false,excludeTargets=new Set()}={}) {

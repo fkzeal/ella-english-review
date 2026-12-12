@@ -223,7 +223,8 @@ export async function handleAccounts(request,env){
       let bundle,result=null;
       if(route==='/api/accounts/open'){
         if(!account.bundle)fail(409,'请先同步学习记录');
-        bundle=JSON.parse(account.bundle);
+        bundle=data.bundle||JSON.parse(account.bundle);
+        if(data.bundle)await validateBundle(db,bundle,account,session.device_id,JSON.parse(account.bundle),false);
         try{result=R.open(bundle.state,data.operationId,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);}
         catch(e){fail(409,e.message);}
       }else{
@@ -240,7 +241,16 @@ export async function handleAccounts(request,env){
           SELECT id,?,?,? FROM accounts WHERE id=? AND last_operation=?`)
           .bind(data.operationId,payloadHash,result?JSON.stringify(result):null,account.id,data.operationId)
       ]);
-      if(!results[0].meta.changes)fail(409,'另一台设备刚刚同步，请合并后重试');
+      if(!results[0].meta.changes){
+        // An aborted HTTP request can still commit while its identical retry
+        // is in flight. Return that receipt, never misreport it as a new draw.
+        const receipt=await db.prepare('SELECT * FROM account_operations WHERE account_id=? AND operation_id=?').bind(account.id,data.operationId).first();
+        if(receipt?.payload_hash===payloadHash){
+          const current=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(account.id).first();
+          return json({...snapshot(current),result:receipt.result?JSON.parse(receipt.result):null});
+        }
+        fail(409,'另一台设备刚刚同步，请合并后重试');
+      }
       return json({...snapshot({...account,bundle:text,revision:account.revision+1,updated_at:now}),result});
     }
     fail(404,'接口不存在');

@@ -105,7 +105,9 @@ test('cloud accounts isolate data, authenticate, enforce compare-and-swap, and s
     assert.equal((await h.call('accounts/state',{...body,operationId:crypto.randomUUID()},b)).status,409);
     assert.equal((await h.call('accounts/state',null,test)).data.bundle,null);
     const open={operationId:crypto.randomUUID(),revision:1};
-    const draw=await h.call('accounts/open',open,a);assert.equal(draw.status,200);
+    const [draw,retry]=await Promise.all([h.call('accounts/open',open,a),h.call('accounts/open',open,a)]);
+    assert.equal(draw.status,200);assert.equal(retry.status,200);
+    assert.equal(retry.data.result.catId,draw.data.result.catId,'concurrent retries share one draw receipt');
     assert.equal(draw.data.bundle.state.rewards.balance,0);
     assert.equal((await h.call('accounts/open',open,a)).data.result.catId,draw.data.result.catId);
     assert.equal((await h.call('accounts/open',{operationId:crypto.randomUUID(),revision:1},b)).status,409);
@@ -126,7 +128,7 @@ test('client migrates once, uploads offline work, restores on a fresh device and
         const data=opts.body?JSON.parse(opts.body):null;
         const auth=opts.headers.Authorization?{token:opts.headers.Authorization.slice(7),deviceId:opts.headers['X-Device-Id']}:null;
         const r=await h.call(url.replace('/api/',''),data,auth);
-        if(loseOpen&&url.endsWith('/open')){loseOpen=false;throw new Error('response lost');}
+        if(loseOpen&&url.endsWith('/open')&&r.status===200){loseOpen=false;throw new Error('response lost');}
         return new Response(JSON.stringify(r.data),{status:r.status});
       }});
       return {client,get:()=>bundle,offline:value=>{offline=value;},loseNextOpen:()=>{loseOpen=true;},map};
@@ -181,6 +183,47 @@ test('client migrates once, uploads offline work, restores on a fresh device and
     assert.equal(approved.data.records.length,1,'migration excluded from generation');
     const excluded=await h.call('admin/account-records?accountId=test-1&generation=true',null,{token:h.secret});
     assert.equal(excluded.data.records.length,0);
+  }finally{await h.mf.dispose();}
+});
+test('chest saves pending answers in one request, keeps large receipts in IndexedDB and replays a lost response without a second draw',async()=>{
+  const h=await serverHarness();
+  try{
+    let bundle=fresh(),lose=false,block=null,entered=null;
+    bundle.state.rewards={version:1,balance:12,settlements:Array.from({length:6},(_,i)=>({id:'earned-'+i,total:6,correct:6,units:2,day:'2026-11-21'})),openings:[]};
+    const map=new Map(),requests=[];
+    const storage={get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+    const client=Sync.create({storage,indexedDB:new (require('fake-indexeddb').IDBFactory)(),crypto,enabled:true,getBundle:()=>bundle,
+      applyBundle:async b=>{bundle=copy(b);},fetch:async(url,opts)=>{
+        requests.push({url,body:opts.body});
+        if(url.endsWith('/open')&&block){entered();await block;}
+        const auth=opts.headers.Authorization?{token:opts.headers.Authorization.slice(7),deviceId:opts.headers['X-Device-Id']}:null;
+        const r=await h.call(url.replace('/api/',''),opts.body?JSON.parse(opts.body):null,auth);
+        if(lose&&url.endsWith('/open')&&r.status===200){lose=false;throw new Error('lost successful response');}
+        return new Response(JSON.stringify(r.data),{status:r.status});
+      }});
+    await client.login('ella',await h.accountCode(h.secret,'ella'),{initialize:true});
+    const q=bank.questions[0],r=E.grade(bank,bundle.state,q.id,q.answer,false,E.day());
+    await client.prepare(r,q);client.markDirty();
+    requests.length=0;lose=true;
+    let release;block=new Promise(resolve=>{release=resolve;});
+    const waiting=new Promise(resolve=>{entered=resolve;});
+    const first=client.open();await waiting;
+    await assert.rejects(()=>client.open(),/正在处理/);
+    release();await assert.rejects(()=>first,/lost successful response/);block=null;
+    assert.equal(requests.length,1);assert.equal(requests[0].url,'/api/accounts/open');
+    assert(JSON.parse(requests[0].body).bundle.state.history.some(h=>h.syncId===r.syncId));
+    assert(map.get(Sync.KEY+'-open-ella').length<150,'localStorage holds only a receipt pointer');
+    assert.equal(bundle.state.rewards.openings.length,0);
+    // A later answer must survive replay of the exact earlier payload.
+    const q2=bank.questions[1],r2=E.grade(bank,bundle.state,q2.id,q2.answer,false,E.day());await client.prepare(r2,q2);
+    const result=await client.open();
+    assert.equal(requests.length,2);assert.equal(requests[1].body,requests[0].body);
+    assert.equal(bundle.state.rewards.openings.length,1);assert.equal(bundle.state.rewards.balance,6);
+    assert.equal(bundle.state.rewards.openings[0].catId,result.catId);
+    assert.equal(bundle.state.history.length,2);assert.equal(client.view().dirty,true);
+    assert.equal(await client.sync(),true);
+    assert.equal(bundle.state.rewards.openings.length,1);
+    const remote=await client.backup();assert.equal(remote.state.history.length,2);
   }finally{await h.mf.dispose();}
 });
 test('first device sets a password; other devices verify it and logout never reopens initialization',async()=>{

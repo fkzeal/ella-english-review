@@ -8,6 +8,11 @@ import {accountSeeds,accountCode} from '../account-server.mjs';
 import E from '../engine.js';
 import R from '../rewards.js';
 const root=path.resolve(import.meta.dirname,'..'),bank=JSON.parse(fs.readFileSync(path.join(root,'question-bank.json')));
+for(const file of ['app.js','engine.js','account-sync.js','audio-player.js','question-bank.json']){
+  const built=path.join(root,'dist',file);
+  if(!fs.existsSync(built)||!fs.readFileSync(built).equals(fs.readFileSync(path.join(root,file))))
+    throw new Error(`Browser fixture has stale ${file}; run npm run build before browser checks.`);
+}
 const mf=new Miniflare(convertV4MiniflareOptions({name:'browser-accounts',modules:true,script:'export default {fetch(){return new Response("ok")}}',d1Databases:['LEARNING_DB']}));
 const db=await mf.getD1Database('LEARNING_DB'),secret='local-browser-fixture-only-'.repeat(3);
 for(const file of fs.readdirSync(path.join(root,'migrations')).filter(f=>f.endsWith('.sql')).sort())for(const sql of fs.readFileSync(path.join(root,'migrations',file),'utf8').split(';').map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();

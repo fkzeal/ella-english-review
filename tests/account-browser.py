@@ -17,6 +17,7 @@ with sync_playwright() as p:
         browser = engine.launch(headless=True)
         errors = []
         offline = [False]
+        phase = ["setup"]
 
         def context(seed=False):
             ctx = browser.new_context(viewport={"width": 1024, "height": 900})
@@ -42,13 +43,18 @@ with sync_playwright() as p:
                   window.__legacyQuotaBytes=Object.keys(localStorage).reduce((n,k)=>n+2*(k.length+localStorage.getItem(k).length),0);
                 })();""")
             page = ctx.new_page()
-            page.on("pageerror", lambda e: errors.append(str(e)))
+            def page_error(e):
+                detail={"name":e.name,"message":e.message,"stack":e.stack,"offline":offline[0],"phase":phase[0]}
+                errors.append(detail)
+                print("browser error: "+json.dumps(detail),flush=True)
+            page.on("pageerror",page_error)
             return ctx, page
 
         def saved(page):
             return page.evaluate("JSON.parse(localStorage.getItem('lesson-loop-data-v1')).state")
 
         def bind(page, id, import_local=True):
+            phase[0]="bind-"+id
             expect(page.locator("#account-dialog")).to_be_visible()
             expect(page.locator("#account-form [type=submit]")).to_be_enabled()
             page.locator("#account-choice").select_option(id)
@@ -178,8 +184,10 @@ with sync_playwright() as p:
                     expected[id]=stable
                 assert other.evaluate("""()=>Object.keys(localStorage).every(k=>
                   !/^ella-account-v1-(backup-|base-|conflict-|last-backup)/.test(k))""")
+                phase[0]="reload-"+id+"-"+str(cycle)
                 other.reload()
                 other.wait_for_load_state("networkidle")
+                assert not errors,errors
                 assert saved(other)["accountId"]==id
                 other.locator('[data-parent-entry]').click()
         assert not errors, errors

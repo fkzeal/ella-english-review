@@ -96,6 +96,49 @@ test('slow listening repeats neither reveal the transcript nor mark help, and le
   const count=stops;await app.click('pause');assert(stops>count);
 });
 function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};}
+test('a slow automatic bank refresh yields to start, and start/finish use saved content without network waits',async()=>{
+  const started=deferred();let signal,calls=0;
+  const app=harness(undefined,undefined,{context:{
+    location:{protocol:'https:',href:'https://example.test/',host:'example.test'},AbortController,
+    fetch:async(url,opts)=>{
+      calls++;signal=opts.signal;started.resolve();
+      return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(Object.assign(new Error('aborted'),{name:'AbortError'})),{once:true}));
+    }
+  }});
+  await app.ready();
+  const background=app.win.interval();await started.promise;
+  await app.click('start');await background;
+  assert.equal(signal.aborted,true);assert.equal(calls,1);
+  assert.match(app.node('app').innerHTML,/data-question-id/);
+  await app.click('finish');
+  assert.equal(calls,1);assert.equal(app.saved().state.session,null);
+});
+test('audio play and stop stay immediate while an explicit network operation is pending',async()=>{
+  const q=bank.questions.find(q=>q.type==='listening'),started=deferred(),response=deferred(),plays=[];let stops=0;
+  const app=harness(sessionRaw([q]),undefined,{
+    ReviewAudio:{...A,create:()=>({play:(text,options)=>plays.push({text,...options}),stop:()=>stops++,updateManifest(){}})},
+    context:{location:{protocol:'https:',href:'https://example.test/',host:'example.test'},AbortController,
+      fetch:async()=>{started.resolve();await response.promise;return {ok:true,json:async()=>bank};}}
+  });
+  await app.ready();await app.click('resume');
+  const refresh=app.click('refresh-bank');await started.promise;
+  await app.click('play',{id:q.id});assert.equal(plays.length,1);
+  const count=stops;await app.click('stop-audio');assert(stops>count);
+  response.resolve();await refresh;
+  assert.equal(plays.length,1,'late network completion must not restart playback');
+});
+test('page exit cancels background work and restoring from the browser cache resumes it',async()=>{
+  let calls=0;
+  const app=harness(undefined,undefined,{context:{
+    location:{protocol:'https:',href:'https://example.test/',host:'example.test'},AbortController,
+    fetch:async()=>{calls++;return {ok:true,json:async()=>bank};}
+  }});
+  await app.ready();
+  app.win.pagehide();await app.win.interval();
+  assert.equal(calls,0,'an unloading document must not start a new request');
+  app.win.pageshow({persisted:true});await app.ready();
+  assert.equal(calls,1);
+});
 test('home and settlement primary buttons continue into future reviews',async()=>{
   const state=E.emptyState();E.syncBatches(bank,state);
   for(const unit of Object.values(state.units))unit.due=E.plusDay(E.day(),3);
@@ -127,7 +170,7 @@ function sessionRaw(qs){
 }
 test('default ten-question groups preserve coverage across continuation and reload',async()=>{
   const app=harness();await app.ready();await app.click('start');
-  const first=app.saved().state.session;assert.equal(first.items.length,10);assert.equal(first.planVersion,1);
+  const first=app.saved().state.session;assert.equal(first.items.length,10);assert.equal(first.planVersion,2);
   assert(first.plan.every(item=>item.reason==='first'));
   for(const id of first.items){
     const q=bank.questions.find(q=>q.id===id);await app.click('select',{option:String(q.answer)});await app.click('next');
