@@ -211,7 +211,8 @@ test('chest saves pending answers in one request, keeps large receipts in Indexe
     await assert.rejects(()=>client.open(),/正在处理/);
     release();await assert.rejects(()=>first,/lost successful response/);block=null;
     assert.equal(requests.length,1);assert.equal(requests[0].url,'/api/accounts/open');
-    assert(JSON.parse(requests[0].body).bundle.state.history.some(h=>h.syncId===r.syncId));
+    assert(JSON.parse(requests[0].body).state.history.some(h=>h.syncId===r.syncId));
+    assert.equal(JSON.parse(requests[0].body).bundle,undefined,'unchanged bank is not sent with a draw');
     assert(map.get(Sync.KEY+'-open-ella').length<150,'localStorage holds only a receipt pointer');
     assert.equal(bundle.state.rewards.openings.length,0);
     // A later answer must survive replay of the exact earlier payload.
@@ -224,6 +225,102 @@ test('chest saves pending answers in one request, keeps large receipts in Indexe
     assert.equal(await client.sync(),true);
     assert.equal(bundle.state.rewards.openings.length,1);
     const remote=await client.backup();assert.equal(remote.state.history.length,2);
+  }finally{await h.mf.dispose();}
+});
+test('HTML gateway failures recover committed draws, retry uncommitted requests and keep Chinese errors and stars on persistent failure',async()=>{
+  const h=await serverHarness();
+  try{
+    let bundle=fresh(),failure='',failures=0;
+    bundle.state.rewards={version:1,balance:24,settlements:Array.from({length:12},(_,i)=>({id:'earned-'+i,total:6,correct:6,units:2,day:'2026-11-21'})),openings:[]};
+    const map=new Map(),requests=[],indexedDB=new (require('fake-indexeddb').IDBFactory)();
+    const storage={get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+    const client=Sync.create({storage,indexedDB,crypto,enabled:true,getBundle:()=>bundle,applyBundle:async b=>{bundle=copy(b);},
+      fetch:async(url,opts)=>{
+        requests.push({url,body:opts.body});
+        const draw=url==='/api/accounts/open';
+        if(draw&&(failure==='always'||failure==='before'&&failures++===0))return new Response('<!DOCTYPE html><title>Bad gateway</title>',{status:502,headers:{'Content-Type':'text/html'}});
+        const auth=opts.headers.Authorization?{token:opts.headers.Authorization.slice(7),deviceId:opts.headers['X-Device-Id']}:null;
+        const r=await h.call(url.replace('/api/',''),opts.body?JSON.parse(opts.body):null,auth);
+        if(draw&&failure==='after'&&failures++===0)return new Response('<!DOCTYPE html><title>Bad gateway</title>',{status:502});
+        return new Response(JSON.stringify(r.data),{status:r.status});
+      }});
+    await client.login('ella',await h.accountCode(h.secret,'ella'),{initialize:true});
+    failure='before';requests.length=0;await client.open();
+    let posts=requests.filter(r=>r.url==='/api/accounts/open');
+    assert.equal(posts.length,2);assert.equal(posts[0].body,posts[1].body);
+    assert.equal(bundle.state.rewards.openings.length,1);assert.equal(bundle.state.rewards.balance,18);
+    failure='after';failures=0;requests.length=0;await client.open();
+    assert.equal(requests.filter(r=>r.url==='/api/accounts/open').length,1,'a committed draw is recovered by its receipt');
+    assert.equal(bundle.state.rewards.openings.length,2);assert.equal(bundle.state.rewards.balance,12);
+    failure='always';requests.length=0;
+    await assert.rejects(()=>client.open(),/领取服务暂时没有正常回应.*已保留/);
+    assert.doesNotMatch(client.view().error,/Unexpected|DOCTYPE|JSON/);
+    assert.equal(bundle.state.rewards.openings.length,2);assert.equal(bundle.state.rewards.balance,12);
+    const failed=requests.find(r=>r.url==='/api/accounts/open').body;
+    assert(JSON.parse(map.get(Sync.KEY+'-open-ella'))?.operationId);
+    failure='';requests.length=0;await client.open();
+    assert.equal(requests.find(r=>r.url==='/api/accounts/open').body,failed);
+    assert.equal(bundle.state.rewards.openings.length,3);assert.equal(bundle.state.rewards.balance,6);
+    assert.equal(map.get(Sync.KEY+'-open-ella'),'null');
+  }finally{await h.mf.dispose();}
+});
+test('old full-bank pending draws recover before compacting, including an original commit racing its smaller retry',async()=>{
+  const h=await serverHarness();
+  try{
+    for(const mode of ['unprocessed','processed','racing']){
+      let bundle=fresh(),auth,pending,raced=false;
+      bundle.state.rewards={version:1,balance:12,settlements:Array.from({length:6},(_,i)=>({id:'earned-'+i,total:6,correct:6,units:2,day:'2026-11-21'})),openings:[]};
+      const map=new Map(),requests=[],indexedDB=new (require('fake-indexeddb').IDBFactory)();
+      const storage={get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+      const client=Sync.create({storage,indexedDB,crypto,enabled:true,getBundle:()=>bundle,applyBundle:async b=>{bundle=copy(b);},
+        fetch:async(url,opts)=>{
+          requests.push({url,body:opts.body});
+          auth=opts.headers.Authorization?{token:opts.headers.Authorization.slice(7),deviceId:opts.headers['X-Device-Id']}:null;
+          const r=await h.call(url.replace('/api/',''),opts.body?JSON.parse(opts.body):null,auth);
+          if(mode==='racing'&&url.startsWith('/api/accounts/open?')&&!r.data.processed&&!raced){
+            raced=true;assert.equal((await h.call('accounts/open',pending,auth)).status,200);
+          }
+          return new Response(JSON.stringify(r.data),{status:r.status});
+        }});
+      const id={unprocessed:'ella',processed:'test-1',racing:'test-2'}[mode];
+      await client.login(id,await h.accountCode(h.secret,id),{initialize:true});
+      const cache=require('../account-cache').create(storage,indexedDB),base=await cache.get(Sync.KEY+'-base-'+id);
+      const q=bank.questions[0],r=E.grade(bank,bundle.state,q.id,q.answer,false);await client.prepare(r,q);
+      pending={operationId:crypto.randomUUID(),revision:base.revision,bundle:copy(bundle)};
+      await cache.put([[Sync.KEY+'-open-'+id+'-payload',pending]]);
+      map.set(Sync.KEY+'-open-'+id,JSON.stringify({cached:true,operationId:pending.operationId}));
+      if(mode==='processed')assert.equal((await h.call('accounts/open',pending,auth)).status,200);
+      requests.length=0;const result=await client.open();
+      assert.equal(bundle.state.rewards.openings.length,1,mode);assert.equal(bundle.state.rewards.balance,6,mode);
+      assert.equal(bundle.state.rewards.openings[0].id,pending.operationId);
+      assert.equal(bundle.state.rewards.openings[0].catId,result.catId);assert.equal(bundle.state.history.length,1);
+      const posts=requests.filter(r=>r.url==='/api/accounts/open');
+      assert.equal(posts.length,mode==='processed'?0:1,mode);
+      if(posts.length){const body=JSON.parse(posts[0].body);assert(body.state);assert.equal(body.bundle,undefined);}
+    }
+  }finally{await h.mf.dispose();}
+});
+test('state-only chest writes use the stored bank, validate new work and expose receipts only to the owning account',async()=>{
+  const h=await serverHarness();
+  try{
+    const a=await h.login(),b=await h.login('test-1'),bundle=await normalized();
+    bundle.state.rewards={version:1,balance:6,settlements:[0,1,2].map(i=>({id:'earned-'+i,total:6,correct:6,units:2,day:'2026-11-21'})),openings:[]};
+    assert.equal((await h.call('accounts/state',{operationId:crypto.randomUUID(),revision:0,bundle,migrate:true},a)).status,200);
+    const operationId=crypto.randomUUID(),route='accounts/open?operationId='+operationId;
+    assert.equal((await h.call(route)).status,401);
+    assert.deepEqual((await h.call(route,null,a)).data,{processed:false});
+    const state=copy(bundle.state);answer({bank,state},bank.questions[0].id);
+    const bad=copy(state);bad.history[0].correct=!bad.history[0].correct;
+    assert.equal((await h.call('accounts/open',{operationId,revision:1,state:bad},a)).status,400);
+    assert.equal((await h.call('accounts/open',{operationId,revision:1,state,bundle},a)).status,400);
+    const result=await h.call('accounts/open',{operationId,revision:1,state},a);
+    assert.equal(result.status,200);assert.equal(result.data.bundle.state.history.length,1);
+    assert.deepEqual(result.data.bundle.bank,bundle.bank);assert.equal(result.data.bundle.baseline,bundle.baseline);
+    const receipt=await h.call(route,null,a);
+    assert.equal(receipt.data.processed,true);assert.deepEqual(receipt.data.result,result.data.result);
+    assert.equal(receipt.data.bundle.state.rewards.openings.length,1);
+    assert.deepEqual((await h.call(route,null,b)).data,{processed:false});
+    assert.equal((await h.call('accounts/open?operationId=invalid',null,a)).status,400);
   }finally{await h.mf.dispose();}
 });
 test('first device sets a password; other devices verify it and logout never reopens initialization',async()=>{

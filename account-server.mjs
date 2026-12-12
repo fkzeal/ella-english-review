@@ -51,11 +51,15 @@ function snapshot(a){return {account:publicAccount(a),revision:a.revision,bundle
 async function validateBundle(db,bundle,account,deviceId,previous,migrate){
   try{S.validate(bundle);}catch(e){fail(400,e.message);}
   if(bundle.state.accountId!==account.id)fail(403,'账号与记录不匹配');
-  const trusted=(await db.prepare(`SELECT q.fingerprint,q.snapshot FROM questions q
+  // The stored bank has already passed registration checks. State-only draws
+  // need not read and hash every unchanged question again.
+  const sameBank=previous&&JSON.stringify(bundle.bank)===JSON.stringify(previous.bank);
+  const trusted=sameBank?[]:(await db.prepare(`SELECT q.fingerprint,q.snapshot FROM questions q
     WHERE NOT EXISTS(SELECT 1 FROM account_practice_questions p WHERE p.fingerprint=q.fingerprint)
     OR EXISTS(SELECT 1 FROM account_practice_questions p WHERE p.fingerprint=q.fingerprint AND p.account_id=?)`).bind(account.id).all()).results;
   const qs=new Map();
   for(const q of bundle.bank.questions){
+    if(sameBank){qs.set(q.id,{q});continue;}
     const fp=await digest(identity(q));
     let registered=trusted.find(x=>x.fingerprint===fp);
     if(!registered&&q.practiceFor===account.id&&q.active===false&&bundle.bank.questions.find(x=>x.id===q.baseQuestionId)?.active===false){
@@ -72,12 +76,13 @@ async function validateBundle(db,bundle,account,deviceId,previous,migrate){
   for(const q of previous?.bank.questions||[])if(q.practiceFor===account.id&&!qs.has(q.id))fail(409,'同步不能删除专属题，请先合并云端题库');
   const known=new Map((previous?.state.history||[]).map(h=>[h.syncId,h]));
   for(const h of bundle.state.history){
-    const prior=known.get(h.syncId),{q,fp}=qs.get(h.questionId)||{};
+    const prior=known.get(h.syncId),entry=qs.get(h.questionId)||{},q=entry.q;
     if(!q||h.correct!==(h.selected===q.answer))fail(400,'作答与题目答案不一致');
     if(prior){
       if(JSON.stringify(prior)!==JSON.stringify(h))fail(409,'已同步的作答不能改写');
       known.delete(h.syncId);
     }else if(h.recordSource==='live'){
+      const fp=entry.fp ||= await digest(identity(q));
       if(h.accountId!==account.id||h.deviceId!==deviceId||!uuid.test(h.eventId||'')||
         h.syncId!=='event-'+h.eventId||h.fingerprint!==fp||
         !Number.isFinite(Date.parse(h.occurredAt))||Date.parse(h.occurredAt)>Date.now()+86400000)fail(400,'新作答来源无效');
@@ -206,6 +211,14 @@ export async function handleAccounts(request,env){
     if(!session||session.device_id!==request.headers.get('x-device-id'))fail(401,'请重新输入账号密码；本机记录仍保留');
     const account=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(session.account_id).first();
     if(route==='/api/accounts/state'&&request.method==='GET')return json(snapshot(account));
+    if(route==='/api/accounts/open'&&request.method==='GET'){
+      const operationId=url.searchParams.get('operationId');
+      if(!uuid.test(operationId||''))fail(400,'宝箱操作编号无效');
+      const receipt=await db.prepare('SELECT * FROM account_operations WHERE account_id=? AND operation_id=?').bind(account.id,operationId).first();
+      if(!receipt?.result)return json({processed:false});
+      const current=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(account.id).first();
+      return json({processed:true,...snapshot(current),result:JSON.parse(receipt.result)});
+    }
     if(route==='/api/accounts/logout'&&request.method==='POST'){
       await db.prepare('DELETE FROM account_sessions WHERE token_hash=?').bind(session.token_hash).run();
       return json({loggedOut:true});
@@ -217,14 +230,18 @@ export async function handleAccounts(request,env){
       const previous=await db.prepare('SELECT * FROM account_operations WHERE account_id=? AND operation_id=?').bind(account.id,data.operationId).first();
       if(previous){
         if(previous.payload_hash!==payloadHash)fail(409,'重试的操作内容不一致');
-        return json({...snapshot(account),result:previous.result?JSON.parse(previous.result):null});
+        const current=await db.prepare('SELECT * FROM accounts WHERE id=?').bind(account.id).first();
+        return json({...snapshot(current),result:previous.result?JSON.parse(previous.result):null});
       }
       if(data.revision!==account.revision)fail(409,'另一台设备刚刚同步，请合并后重试');
       let bundle,result=null;
       if(route==='/api/accounts/open'){
         if(!account.bundle)fail(409,'请先同步学习记录');
-        bundle=data.bundle||JSON.parse(account.bundle);
-        if(data.bundle)await validateBundle(db,bundle,account,session.device_id,JSON.parse(account.bundle),false);
+        const previousBundle=JSON.parse(account.bundle);
+        if(data.state!==undefined&&(!data.state||typeof data.state!=='object'||Array.isArray(data.state)||data.bundle))
+          fail(400,'宝箱学习记录格式无效');
+        bundle=data.state?{...previousBundle,state:data.state}:data.bundle||previousBundle;
+        if(data.state||data.bundle)await validateBundle(db,bundle,account,session.device_id,previousBundle,false);
         try{result=R.open(bundle.state,data.operationId,()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296);}
         catch(e){fail(409,e.message);}
       }else{

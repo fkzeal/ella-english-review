@@ -32,7 +32,17 @@
         const response=await fetch('/api/accounts/'+route,{method:data?'POST':'GET',cache:'no-store',signal:controller.signal,
           headers:{'Content-Type':'application/json',...(binding?{Authorization:'Bearer '+binding.token,'X-Device-Id':installation()}:{})},
           ...(data?{body:JSON.stringify(data)}:{})});
-        const result=await response.json();
+        let result;
+        try{
+          result=await response.json();
+          if(!result||typeof result!=='object'||Array.isArray(result))throw new Error('invalid response');
+        }catch(e){
+          if(controller.signal.aborted||e.name==='AbortError')throw e;
+          throw Object.assign(new Error(route.startsWith('open')?
+            '领取服务暂时没有正常回应，星星和领取记录已保留，请稍后重试。':
+            '云端暂时没有正常回应，本机记录已保留，请稍后重试。'),
+            {name:'NetworkResponseError',httpStatus:response.status});
+        }
         if(job?.cancelled)throw interrupted();
         if(!response.ok)throw Object.assign(new Error(result.error||'云端暂时无法连接'),{status:response.status});
         return result;
@@ -41,6 +51,7 @@
         if(controller.signal.aborted||e.name==='AbortError'){
           throw Object.assign(new Error('连接超时，请稍后重试'),{name:'AbortError'});
         }
+        if(e instanceof TypeError)throw Object.assign(new Error('网络暂时无法连接，本机记录已保留，请稍后重试。'),{name:'NetworkResponseError'});
         throw e;
       }finally{clearTimeout(timeout);if(job?.controller===controller)job.controller=null;}
     }
@@ -65,10 +76,40 @@
       await snapshots.put([[openKey(id)+'-payload',pending]]);
       write(openKey(id),{cached:true,operationId:pending.operationId});
     }
+    const sameContent=(bundle,base)=>base&&JSON.stringify(bundle.bank)===JSON.stringify(base.bundle?.bank)&&
+      bundle.baseline===base.bundle?.baseline;
+    function openPayload(bundle,base){
+      return sameContent(bundle,base)?{state:bundle.state}:{bundle};
+    }
     async function recoverOpen(binding,pending){
-      const response=await request('open',pending,binding);
+      const base=await snapshots.get(KEY+'-base-'+binding.id);
+      const receipt=()=>request('open?operationId='+encodeURIComponent(pending.operationId),null,binding);
+      let response;
+      // Old failed requests may contain the whole bank. Resolve their operation
+      // before compacting; even a late original response must never draw again.
+      if(pending.bundle&&sameContent(pending.bundle,base)){
+        const known=await receipt();
+        if(known.processed)response=known;
+        else{
+          pending={operationId:pending.operationId,revision:pending.revision,state:pending.bundle.state};
+          await rememberOpen(binding.id,pending);
+        }
+      }
+      for(let attempt=0;!response&&attempt<2;attempt++){
+        try{response=await request('open',pending,binding);}
+        catch(e){
+          if(e.name!=='NetworkResponseError'&&e.status!==409)throw e;
+          // A gateway can lose the response after the draw already committed.
+          // A receipt also resolves a compact retry racing the older full body.
+          try{const known=await receipt();if(known.processed){response=known;break;}}catch{}
+          if(e.status===409||attempt===1)throw e;
+        }
+      }
       const local=await S.normalize(getBundle(),{accountId:binding.id,deviceId:installation(),crypto});
-      const merged=S.merge((await snapshots.get(KEY+'-base-'+binding.id))?.bundle,local,response.bundle);
+      const sent=pending.bundle||(base?.bundle&&(pending.state?{...base.bundle,state:pending.state}:base.bundle));
+      // An unchanged local snapshot is already contained in the accepted draw.
+      // Avoid replaying the full learning history on this common path.
+      const merged=JSON.stringify(local)===JSON.stringify(sent)?S.copy(response.bundle):S.merge(base?.bundle,local,response.bundle);
       await applyBundle(merged);await snapshots.put([[KEY+'-base-'+binding.id,response]]);
       write(openKey(binding.id),null);syncedAt=response.updatedAt;error='';
       dirty=JSON.stringify(merged)!==JSON.stringify(response.bundle);
@@ -193,7 +234,7 @@
           if(saved||base){
             const local=saved?null:await S.normalize(getBundle(),{accountId:binding.id,deviceId:installation(),crypto});
             const pending=saved||{operationId:crypto.randomUUID(),revision:base.revision,
-              ...(JSON.stringify(local)!==JSON.stringify(base.bundle)?{bundle:local}:{})};
+              ...(JSON.stringify(local)!==JSON.stringify(base.bundle)?openPayload(local,base):{})};
             if(!saved)await rememberOpen(binding.id,pending);
             try{
               // One atomic request both saves newly earned stars and draws.
