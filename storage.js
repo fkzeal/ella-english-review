@@ -65,11 +65,14 @@
         const latest=storage.getItem(KEY);
         if(latest!==expected)throw new ConflictError();
         if(restore&&latest!==null)storage.setItem(KEY+'-before-restore',latest);
+        let previous=null;
+        if(latest!==null){
+          try{previous=validate(latest);}catch(err){if(!restore)throw err;}
+        }
         if(!restore&&latest!==null){
-          const previous=validate(latest);
           if(previous.bank.revision!==value.bank.revision||previous.baseline!==value.baseline)storage.setItem(KEY+'-before-update',latest);
         }
-        const revision=latest===null?0:(()=>{try{return validate(latest).revision||0;}catch{return 0;}})();
+        const revision=previous?.revision||0;
         const next=JSON.stringify({...value,revision:revision+1});
         storage.setItem(KEY,next);
         raw=next;blocked=false;

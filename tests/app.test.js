@@ -96,6 +96,50 @@ test('slow listening repeats neither reveal the transcript nor mark help, and le
   const count=stops;await app.click('pause');assert(stops>count);
 });
 function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};}
+test('answer feedback appears before two paint frames and a delayed local write; duplicate clicks still save once',async()=>{
+  const q=bank.questions.find(q=>q.type==='choice'),gate=deferred(),entered=deferred();let hold=false,frames=0;
+  const app=harness(sessionRaw([q]),undefined,{
+    requestAnimationFrame:fn=>{frames++;setImmediate(fn);},
+    context:{navigator:{locks:{request:async(key,fn)=>{
+      if(hold){entered.resolve();await gate.promise;}return fn();
+    }}}}
+  });
+  await app.ready();await app.click('resume');frames=0;hold=true;
+  const attributes=new Map(),classes=new Set();
+  const target={dataset:{action:'select',option:String(q.answer)},innerHTML:'original answer',disabled:false,
+    closest:()=>target,classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)},
+    setAttribute:(k,v)=>attributes.set(k,v),removeAttribute:k=>attributes.delete(k)};
+  const event={target:{closest:()=>target}};
+  const pending=app.node('app').listeners.click(event);
+  assert.equal(target.disabled,true);assert.equal(attributes.get('aria-busy'),'true');
+  assert.equal(app.node('action-status').hidden,false);
+  assert.equal(app.node('action-status-text').textContent,'正在保存答案…');
+  assert.equal(target.innerHTML,'original answer','the selected answer remains readable');
+  await entered.promise;assert(frames>=2);assert.equal(app.saved().state.history.length,0);
+  await app.node('app').listeners.click(event);
+  gate.resolve();await pending;
+  assert.equal(app.saved().state.history.length,1);assert.equal(target.disabled,false);
+  assert.equal(attributes.has('aria-busy'),false);assert.equal(classes.has('is-pending'),false);
+  assert.equal(app.node('action-status').hidden,true);
+});
+test('periodic and online bank checks wait for the group result instead of running between answers',async()=>{
+  let calls=0;
+  const qs=bank.questions.filter(q=>q.type==='choice').slice(0,2);
+  const app=harness(sessionRaw(qs),undefined,{context:{
+    location:{protocol:'https:',href:'https://example.test/',host:'example.test'},AbortController,
+    fetch:async()=>{calls++;return {ok:true,json:async()=>bank};}
+  }});
+  await app.ready();await app.click('resume');
+  for(const q of qs){
+    await app.win.interval();await app.win.online();assert.equal(calls,0);
+    await app.click('select',{option:String(q.answer)});
+    await app.win.interval();assert.equal(calls,0,'even the final answer waits for the result view');
+    await app.click('next');
+  }
+  assert.match(app.node('app').innerHTML,/club-summary/);
+  await app.win.interval();assert.equal(calls,1);
+  assert.equal(app.saved().state.history.length,2);
+});
 test('a slow automatic bank refresh yields to start, and start/finish use saved content without network waits',async()=>{
   const started=deferred();let signal,calls=0;
   const app=harness(undefined,undefined,{context:{

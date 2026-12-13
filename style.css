@@ -380,3 +380,23 @@ body{background:radial-gradient(ellipse at 0 10%,#fff0db,transparent 50%),radial
 .button.is-pending{opacity:1;transform:none;cursor:wait}
 .option.is-pending{background:#fff2e8;border-color:#c7967f;box-shadow:inset 0 0 0 1px #c7967f;opacity:1;cursor:wait}
 .option:active:not(:disabled){background:#fff2e8;border-color:#c7967f}
+.is-pending[aria-busy="true"]::after,.pending-spinner{
+  content:"";display:inline-block;width:18px;height:18px;flex:0 0 18px;
+  box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;animation:pending-spin .8s linear infinite;
+}
+.is-pending[aria-busy="true"]::after{margin-left:10px;vertical-align:middle}
+.option.is-pending[aria-busy="true"]::after{margin-left:auto}
+.action-status{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:12px;
+  max-width:calc(100% - 32px);padding:13px 18px;border-radius:18px;
+  background:#fff8ef;color:#795648;border:1px solid #dfc7b6;
+  box-shadow:0 6px 24px #79564824;font-size:16px;line-height:1.5;pointer-events:none;
+}
+.action-status[hidden]{display:none}
+.link-button.is-pending{cursor:wait}
+@keyframes pending-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .is-pending[aria-busy="true"]::after,.pending-spinner{animation:none}
+}

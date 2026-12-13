@@ -60,6 +60,13 @@ with sync_playwright() as p:
         expect(page.locator('[data-action="play"]').first).to_be_visible()
 
         def background_delay():
+            if page.locator("[data-question-id]").count():
+                before = page.evaluate("window.__requests.filter(p=>p==='/api/accounts/state').length")
+                page.evaluate("window.__delayState=true;window.dispatchEvent(new Event('online'))")
+                page.wait_for_timeout(150)
+                assert not page.evaluate("window.__waitingState")
+                assert page.evaluate("window.__requests.filter(p=>p==='/api/accounts/state').length") == before
+                return
             if page.evaluate("window.__waitingState"):
                 return
             page.evaluate("window.__delayState=true;window.dispatchEvent(new Event('online'))")
@@ -113,7 +120,7 @@ with sync_playwright() as p:
         page.locator('[data-action="start"]').click()
         expect(page.locator("[data-question-id]")).to_be_visible(timeout=2500)
         start_ms = round((time.monotonic() - began) * 1000)
-        assert page.evaluate("window.__aborted") >= 4
+        assert page.evaluate("window.__aborted") >= 2
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         session = page.evaluate("JSON.parse(localStorage.getItem('lesson-loop-data-v1')).state.session")
         assert all(entry["reason"] == "first" for entry in session["plan"])
