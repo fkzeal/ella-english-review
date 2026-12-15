@@ -2,6 +2,277 @@
   "version": 1,
   "reports": [
     {
+      "runId": "0d600df5-9327-42e9-9416-8b51a4881c4b",
+      "date": "2026-12-15",
+      "createdAt": "2026-12-15T14:41:31.766Z",
+      "status": "partial",
+      "summary": "固定素材与反馈已核对，原共享题库保持 r18、494 题。本轮已发布并回读 6 道原创巩固变式，主要知识目标净新增 0 项。《Animal Tongues》第 7 页仍待清晰原图。",
+      "bankRevision": 18,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "固定飞书文档第 81 版共 246 个图片块；193 张已发布原图的哈希一致，53 张为已归档重复图。本轮无新图、晚到图或补页；KET 词汇继续使用已有共享练习。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "没有新增、停用或启用主要知识目标。巩固变式沿用原有目标及对应能力，不重置初筛。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "共核查 4 条反馈，其中 3 条为链路验证。另 1 条涉及《Animal Tongues》；反馈版本、现行题目与归档摘录一致，未取得第 7 页清晰原图，保留「需补充素材」。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "复用 30；暂停扩题 12；待讲解 4；冷却 0；待核验题族 0；待核原题或素材 2；每日额度等待 6、单目标额度等待 0；来源排除 5。变式保留主要目标、能力单元及基题指纹；题族单独登记，题目包与接口保持兼容。主分支仅更新 updates/reports.json，听力复用现有 MP3。"
+        },
+        "derivatives": {
+          "value": "6",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [
+        {
+          "id": "practice-c4306dbcfbcb9ba4c67c32ef",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "At the Library",
+          "target": "read books：读书",
+          "reviewUnit": "read-books",
+          "type": "choice",
+          "prompt": "图书角里，孩子们打开绘本，一页一页看图和文字。哪张英文活动卡适合放在这里？",
+          "options": [
+            "Read books.",
+            "Write stories.",
+            "Play games."
+          ],
+          "answer": 0,
+          "explanation": "打开绘本，阅读里面的图文，是 read books（读书）。Write stories 是写故事，play games 是玩游戏。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "Kids can read books at the library.",
+              "source": "At the Library · 第4页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "图书角里，孩子们打开绘本，一页一页看图和文字。哪张英文活动卡适合放在这里？",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        },
+        {
+          "id": "practice-2955e1dbe8bde13964d3b6aa",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "At the Library",
+          "target": "write stories：写故事",
+          "reviewUnit": "write-stories",
+          "type": "choice",
+          "prompt": "活动室有三个小组。Lin 想自己编一个故事，把开头和结尾都写下来。她该去哪个小组？",
+          "options": [
+            "Read stories.",
+            "Listen to stories.",
+            "Write stories."
+          ],
+          "answer": 2,
+          "explanation": "她要把自己编的故事写下来，所以选 Write stories。Read stories 是读故事；Listen to stories 是听故事。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "Kids can write stories at the library.",
+              "source": "At the Library · 第8页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "活动室有三个小组。Lin 想自己编一个故事，把开头和结尾都写下来。她该去哪个小组？",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        },
+        {
+          "id": "practice-6e9c451a6e0868a87e31028c",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Getting Around the City",
+          "target": "taxi：出租车",
+          "reviewUnit": "taxi",
+          "type": "choice",
+          "prompt": "一家人叫来一辆小汽车。司机把他们直接送到酒店，他们下车时付车费。哪一个单词指这种车？",
+          "options": [
+            "train",
+            "taxi",
+            "bike"
+          ],
+          "answer": 1,
+          "explanation": "叫车后由司机把乘客送到指定地点并收取车费，这里说的是 taxi（出租车）。Train 是火车，bike 是自行车。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "My grandpa goes to the airport.\nHe goes in a taxi.",
+              "source": "Getting Around the City · 第7页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "一家人叫来一辆小汽车。司机把他们直接送到酒店，他们下车时付车费。哪一个单词指这种车？",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        },
+        {
+          "id": "practice-ebcf0a513db49605cf6432bc",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Getting Around the City",
+          "target": "阅读：匹配人物、目的地与交通方式",
+          "reviewUnit": "destination-match",
+          "type": "reading",
+          "prompt": "Kim 和 Max 可以在哪儿碰面？两人分别怎么到那里？",
+          "options": [
+            "At the park: Kim by bus, Max by bike.",
+            "At the park: Kim by bike, Max by bus.",
+            "At the library: Kim by bus, Max on foot."
+          ],
+          "answer": 0,
+          "explanation": "第一句说 Kim 坐公交车去公园，第三句说 Max 骑自行车去公园。两人目的地相同，却用了不同的交通方式。去图书馆的是 Bo。",
+          "passage": "Kim goes by bus to the park. Bo walks to the library. Max goes by bike to the park.",
+          "references": [
+            {
+              "kind": "original",
+              "text": "My grandpa goes to the airport.\nHe goes in a taxi.",
+              "source": "Getting Around the City · 第7页 · 原图已核对"
+            },
+            {
+              "kind": "original",
+              "text": "My aunt goes to the store.\nShe goes on a bus.",
+              "source": "Getting Around the City · 第8页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Kim goes by bus to the park. Bo walks to the library. Max goes by bike to the park.",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        },
+        {
+          "id": "practice-2f38cea83065c872d5259553",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Give Them Back!",
+          "target": "win：赢得比赛",
+          "reviewUnit": "win",
+          "type": "cloze",
+          "prompt": "Our team wants to come first. We want to ___ the race.",
+          "options": [
+            "watch",
+            "lose",
+            "win"
+          ],
+          "answer": 2,
+          "explanation": "Come first 是得第一名。想在比赛中得第一，就是想 win the race（赢得比赛）。Watch 是观看，lose 是输掉。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "Jaden has a sneaky plan to win.",
+              "source": "Give Them Back! · 第4页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Our team wants to come first. We want to ___ the race.",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        },
+        {
+          "id": "practice-34fcd32f32c39d60077ab177",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Maria's Halloween",
+          "target": "ghost：幽灵",
+          "reviewUnit": "ghost",
+          "type": "cloze",
+          "prompt": "At the Halloween party, Jo wore a white sheet and pretended to float through walls. Jo dressed as a ___.",
+          "options": [
+            "robot",
+            "ghost",
+            "pirate"
+          ],
+          "answer": 1,
+          "explanation": "Jo 披着白床单，假装飘过墙，线索指向 ghost（幽灵）。Robot 是机器人，pirate 是海盗。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "Look at Mrs. Florio's ghost. Trick or treat, Mrs. Florio.",
+              "source": "Maria's Halloween · 第6页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "At the Halloween party, Jo wore a white sheet and pretended to float through walls. Jo dressed as a ___.",
+              "source": "本题原创练习 · 新情境"
+            }
+          ]
+        }
+      ],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，以便复核反馈涉及的题干和选项。",
+        "今日首次检查数缺少可核验记录。缺少完整七日逐目标记录，无法比较平均初筛量和目标增量；复测积压及稳定掌握暂无法可靠计算。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 6,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 6,
+        "reuse": 30,
+        "recovered": 12,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 6,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 8,
+          "remainingU": 8,
+          "C": null,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-12-15",
+              "count": null
+            },
+            {
+              "date": "2026-12-14",
+              "count": null
+            },
+            {
+              "date": "2026-12-13",
+              "count": 60
+            },
+            {
+              "date": "2026-12-12",
+              "count": 127
+            },
+            {
+              "date": "2026-12-11",
+              "count": null
+            },
+            {
+              "date": "2026-12-10",
+              "count": null
+            },
+            {
+              "date": "2026-12-09",
+              "count": null
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      }
+    },
+    {
       "runId": "4cac1d2c-01ed-43cc-89e3-09ac51b2ada0",
       "date": "2026-12-14",
       "createdAt": "2026-12-14T14:51:40.000Z",
