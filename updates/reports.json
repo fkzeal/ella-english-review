@@ -2,6 +2,276 @@
   "version": 1,
   "reports": [
     {
+      "runId": "401b1d14-f849-41d2-b9fb-9a4da9d2b60b",
+      "date": "2026-12-16",
+      "createdAt": "2026-12-16T14:47:22.220Z",
+      "status": "partial",
+      "summary": "固定素材和题目反馈已核查。原共享题库保持 r18：494 条题目记录，其中 489 题启用。本轮已发布并回读 6 道原创巩固变式，主要学习目标净新增 0 项。《Animal Tongues》第 7 页仍待清晰原图。",
+      "bankRevision": 18,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "固定素材文档第 81 版共 246 个图片块：193 张已发布原图通过哈希校验，53 张已归档为重复图。未发现新图、晚到图或补页；KET 词汇复用已有练习。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "共享题库与主要学习目标均未新增、停用或启用。巩固题沿用原目标与能力单元，不重置首次检查。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "读回并核查 4 条反馈，其中 3 条为链路验证；其余 1 条涉及《Animal Tongues》。反馈所对版本、现行题目和归档摘录一致；缺第 7 页清晰原图，继续保留「需补充素材」。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "复用 36；暂停扩题 12；待讲解 4；冷却 0；待核验题族 0；待核原题或素材 2；每日额度等待 0、单目标额度等待 0；来源不合格 5。变式保留主要目标、原能力单元及基题指纹；题族单独登记，题目包与接口保持兼容。主分支仅更新 updates/reports.json，听力复用原 MP3。"
+        },
+        "derivatives": {
+          "value": "6",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [
+        {
+          "id": "practice-97c4fdf718d1ec14c904f618",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Maria's Halloween",
+          "target": "treat（本故事中）：招待的糖果等小零食",
+          "reviewUnit": "treat",
+          "type": "choice",
+          "prompt": "在这个原创万圣节对话里，treat 指什么？\n“Trick or treat!” The door opens. “Here, have a treat!”",
+          "options": [
+            "要交回学校的练习册",
+            "节日里送给孩子吃的小零食",
+            "孩子走路时用的手电筒"
+          ],
+          "answer": 1,
+          "explanation": "孩子在万圣节上门说 Trick or treat!，接着对方说给孩子一个 treat。这时 treat 指作为招待送出的小零食，例如糖果。",
+          "references": [
+            {
+              "kind": "original",
+              "text": "Thank you for the treat, Mr. Johnson.",
+              "source": "Maria's Halloween · 第5页 · 原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "“Trick or treat!” The door opens. “Here, have a treat!”",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "practice-91aeebe635b6e8564c082fcf",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "My New City",
+          "target": "住处高低的变化",
+          "reviewUnit": "home-height",
+          "type": "reading",
+          "prompt": "A friend says, “I remember your old home down low!” Which reply fits the passage?",
+          "options": [
+            "Yes, that was my old home. I live high up now.",
+            "Both my old home and my new home are down low.",
+            "You’re thinking of my home now. My old home was high up."
+          ],
+          "answer": 2,
+          "explanation": "朋友把 down low 记成了旧家的位置。原文用 used to 说明旧家在高处（high up），用 now 说明现在的新家在低处（down low）。",
+          "passage": "I used to live high up.\nNow I live down low.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I used to live high up.\nNow I live down low.",
+              "source": "《My New City》4、8 · 固定素材图018–029，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "A friend mixes up which home was down low. Use the two time clues to correct the memory.",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "practice-e4f43d0d3a511f638005c862",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "My New School",
+          "target": "两所学校的位置",
+          "reviewUnit": "location",
+          "type": "reading",
+          "prompt": "A map has two labels: COUNTRY and CITY. Which note belongs under CITY, and which note belongs under COUNTRY?",
+          "options": [
+            "CITY — new school; COUNTRY — preschool",
+            "CITY — preschool; COUNTRY — new school",
+            "CITY — preschool and new school; COUNTRY — neither"
+          ],
+          "answer": 0,
+          "explanation": "原文把 preschool（原来的幼儿园）放在 country（乡下），把 new school 放在 city（城市）。按地图标签反向寻找学校，并检查两个配对。",
+          "passage": "My preschool is in the country.\nMy new school is in the city.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "My preschool is in the country.\nMy new school is in the city.",
+              "source": "《My New School》4–5 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Put the two school notes under the correct labels on an imaginary map.",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "practice-1278ca117c10397f19b8cef3",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "My New School",
+          "target": "两所学校的共同点",
+          "reviewUnit": "friends",
+          "type": "reading",
+          "prompt": "A classmate says, “The narrator already has friends at the new school.” What can we tell from the passage?",
+          "options": [
+            "The passage says those friends already moved to the new school.",
+            "The narrator has friends at preschool and expects to have friends at the new school.",
+            "The narrator expects to have no friends at the new school."
+          ],
+          "answer": 1,
+          "explanation": "I have friends 是幼儿园里已经有朋友；I will have friends 说的是对新学校的期待。too 表示两处都将有朋友，原文没有说新学校已经交到朋友。",
+          "passage": "I have friends at my preschool. I will have friends at my new school, too!",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "I have friends at my preschool. I will have friends at my new school, too!",
+              "source": "《My New School》12 · 固定素材图030–040，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Check a classmate's claim: “The narrator already has friends at the new school.”",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "practice-d35ad0e1affcaadaf2221374",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Penguins",
+          "target": "栖息地：many 的范围与南极环境",
+          "reviewUnit": "antarctica",
+          "type": "reading",
+          "prompt": "An editor writes, “Every penguin lives in Antarctica, a place with lots of ice.” What needs changing to match the card?",
+          "options": [
+            "Change “lots of ice” to “no ice.”",
+            "Replace “Antarctica” with “a hot place.”",
+            "Say “many penguins” instead of saying every penguin lives there."
+          ],
+          "answer": 2,
+          "explanation": "素材写的是 many penguins（许多企鹅）；every 表示每一只，范围比原文更大。南极洲有很多冰，这部分无需修改。",
+          "passage": "Many penguins live in Antarctica. Antarctica is a cold place with lots of ice.",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "Many penguins live in Antarctica. Antarctica is a cold place with lots of ice.",
+              "source": "《Penguins》正面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Check this draft caption: “Every penguin lives in Antarctica, a place with lots of ice.”",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        },
+        {
+          "id": "practice-74b1ac804a39dd596f2d2962",
+          "change": "derived",
+          "reason": "已发布的衍生巩固练习。",
+          "lesson": "Penguins",
+          "target": "辨认最高的企鹅种类",
+          "reviewUnit": "emperor-tallest",
+          "type": "reading",
+          "prompt": "A museum has space for one label. Which label keeps both the penguin’s name and what the card says about its height?",
+          "options": [
+            "Emperor penguin — taller than every other kind of penguin.",
+            "Emperor penguin — as tall as every other kind of penguin.",
+            "King penguin — taller than every other kind of penguin."
+          ],
+          "answer": 0,
+          "explanation": "图片的图注是 emperor penguin（帝企鹅）。the tallest 表示最高，即比其他种类的企鹅都高；既要认对图注，也要保留最高级的含义。",
+          "passage": "This kind of penguin is the tallest penguin there is.\nemperor penguin",
+          "references": [
+            {
+              "kind": "excerpt",
+              "text": "This kind of penguin is the tallest penguin there is.\nemperor penguin",
+              "source": "《Penguins》背面 · 固定素材图041–042，原图已核对"
+            },
+            {
+              "kind": "practice",
+              "text": "Proofread an imaginary museum label using the name and height clue on the card.",
+              "source": "依据已核对素材编写的原创巩固练习，非官方真题"
+            }
+          ]
+        }
+      ],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图，以便复核反馈涉及的题干和选项。",
+        "缺少完整七日逐目标记录，无法比较日均首次检查与目标增量；复测积压和稳定掌握尚无法可靠计算。首次检查完成不代表错误已经解决。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 6,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 6,
+        "reuse": 36,
+        "recovered": 12,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 8,
+          "remainingU": 8,
+          "C": null,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-12-16",
+              "count": null
+            },
+            {
+              "date": "2026-12-15",
+              "count": null
+            },
+            {
+              "date": "2026-12-14",
+              "count": null
+            },
+            {
+              "date": "2026-12-13",
+              "count": 60
+            },
+            {
+              "date": "2026-12-12",
+              "count": 127
+            },
+            {
+              "date": "2026-12-11",
+              "count": null
+            },
+            {
+              "date": "2026-12-10",
+              "count": null
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      }
+    },
+    {
       "runId": "0d600df5-9327-42e9-9416-8b51a4881c4b",
       "date": "2026-12-15",
       "createdAt": "2026-12-15T14:41:31.766Z",
