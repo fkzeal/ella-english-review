@@ -2,6 +2,96 @@
   "version": 1,
   "reports": [
     {
+      "runId": "04f2f31c-43e1-47ba-a6fb-78c61b12c205",
+      "date": "2026-12-18",
+      "createdAt": "2026-12-18T14:48:27.840Z",
+      "status": "partial",
+      "summary": "已核查固定教材素材和反馈。共享题库保持 r18，未新增题目或主要目标；现有词汇练习足以复用，本轮不新增衍生题。《Animal Tongues》第 7 页仍待清晰原图。",
+      "bankRevision": 18,
+      "sections": {
+        "materials": {
+          "value": "0",
+          "note": "固定素材文档第 81 版共 246 个图片块：193 张已发布原图通过哈希校验，53 张为已归档重复图。未发现新图、晚到图或补页；已有 KET 词汇练习继续复用。"
+        },
+        "questions": {
+          "value": "0",
+          "note": "保留 494 条题目记录，其中 489 题启用。没有新增、启用或停用主要目标，学习日期和批次保持原样。在已学且可练、可核验的范围内，日初未初筛 8 项，当日首次检查 8 项，当前剩余 0 项。"
+        },
+        "fixes": {
+          "value": "0",
+          "note": "全量核查 4 条反馈，3 条为链路验证；另一条涉及《Animal Tongues》。反馈所对版本、现行题目和已有摘录一致，缺第 7 页清晰原图，继续标记「需补充素材」。"
+        },
+        "optimizations": {
+          "value": "0",
+          "note": "复用 44；暂停扩题 12；待讲解 4；冷却 0；待核验题族 0；待核原题或素材 2；每日额度等待 0、单目标额度等待 0；来源不合格 5。已登记 4 道既有 KET 题的题族，沿用主要目标及能力单元；目录独立保存评价指纹，题包与接口保持兼容。主分支仅更新 updates/reports.json，生产 35 段现有 MP3 已回读核验。"
+        },
+        "derivatives": {
+          "value": "0",
+          "note": "已发布衍生题的详情统一展示，不区分账号。"
+        }
+      },
+      "questions": [],
+      "todos": [
+        "补充《Animal Tongues》第 7 页清晰原图；另有既有语法题需复核能力归属。",
+        "缺少最近七个自然日的完整逐目标证据，日均首次检查与目标增量无法比较，复测积压和稳定掌握暂为未知。暂停扩题不代表错误已解决或稳定掌握。"
+      ],
+      "targetCounts": {
+        "newTargets": 0,
+        "derivativeQuestions": 0,
+        "derivativeNewTargets": 0
+      },
+      "generationSummary": {
+        "generated": 0,
+        "reuse": 44,
+        "recovered": 12,
+        "needsExplanation": 4,
+        "cooldown": 0,
+        "invalidRecords": 5,
+        "needsFamilyReview": 0,
+        "needsMaterial": 2,
+        "dailyLimit": 0,
+        "targetLimit": 0,
+        "coverage": {
+          "U": 8,
+          "remainingU": 0,
+          "C": 8,
+          "R": null,
+          "sevenDayC": [
+            {
+              "date": "2026-12-18",
+              "count": 8
+            },
+            {
+              "date": "2026-12-17",
+              "count": null
+            },
+            {
+              "date": "2026-12-16",
+              "count": null
+            },
+            {
+              "date": "2026-12-15",
+              "count": null
+            },
+            {
+              "date": "2026-12-14",
+              "count": null
+            },
+            {
+              "date": "2026-12-13",
+              "count": 60
+            },
+            {
+              "date": "2026-12-12",
+              "count": 127
+            }
+          ],
+          "sevenDayI": null,
+          "stableMastery": null
+        }
+      }
+    },
+    {
       "runId": "401b1d14-f849-41d2-b9fb-9a4da9d2b60b",
       "date": "2026-12-16",
       "createdAt": "2026-12-16T14:47:22.220Z",
