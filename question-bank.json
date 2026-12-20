@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "revision": 18,
+  "revision": 19,
   "mode": "snapshot",
-  "updated": "2026-12-03",
+  "updated": "2026-12-20",
   "batches": [],
   "lessons": [
     {
@@ -3135,6 +3135,305 @@
           ]
         }
       ]
+    },
+    {
+      "id": "scholastic-l3-card5-airport",
+      "system": "scholastic",
+      "level": 3,
+      "number": 5,
+      "title": "My Day at the Airport",
+      "subtitle": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 5",
+      "status": "ready",
+      "source": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 5 · My Day at the Airport；固定素材文档修订85，图001–002逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。",
+      "moduleGeneratedOn": {
+        "rg": "2026-12-20"
+      },
+      "learningTargets": [
+        {
+          "id": "landing",
+          "title": "辨认 landing 所指的动作",
+          "evidence": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card5-airport-q01"
+          ]
+        },
+        {
+          "id": "slows-lines-up",
+          "title": "着陆后的减速和排队",
+          "evidence": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card5-airport-q02"
+          ]
+        },
+        {
+          "id": "takeoff-sequence",
+          "title": "按顺序理解起飞动作",
+          "evidence": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card5-airport-q03"
+          ]
+        },
+        {
+          "id": "until-gone",
+          "title": "理解 until 的时间终点",
+          "evidence": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card5-airport-q04"
+          ]
+        },
+        {
+          "id": "meet-them",
+          "title": "辨认 them 指的是谁",
+          "evidence": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card5-airport-q05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats",
+      "system": "scholastic",
+      "level": 3,
+      "number": 6,
+      "title": "Baseball, Bubbles and Boats",
+      "subtitle": "Scholastic Short Reads Plus · Level 3 · Fiction · Card 6",
+      "status": "ready",
+      "source": "Scholastic Short Reads Plus · Level 3 · Fiction · Card 6 · Baseball, Bubbles and Boats；固定素材文档修订85，图003–004逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。",
+      "moduleGeneratedOn": {
+        "rg": "2026-12-20"
+      },
+      "learningTargets": [
+        {
+          "id": "ricky-preference",
+          "title": "读懂 Ricky 对洗澡的偏好",
+          "evidence": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card6-baseball-bubbles-boats-q01"
+          ]
+        },
+        {
+          "id": "mum-prepares",
+          "title": "分辨人物动作和用具",
+          "evidence": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card6-baseball-bubbles-boats-q02"
+          ]
+        },
+        {
+          "id": "filled-with-bubbles",
+          "title": "根据 until 判断泡泡变化何时结束",
+          "evidence": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card6-baseball-bubbles-boats-q03"
+          ]
+        },
+        {
+          "id": "toys-order",
+          "title": "用 then 跟踪放玩具的顺序",
+          "evidence": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card6-baseball-bubbles-boats-q04"
+          ]
+        },
+        {
+          "id": "no-room",
+          "title": "从浴缸里的物品解释故事结尾",
+          "evidence": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card6-baseball-bubbles-boats-q05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raz-d-buddy-the-bear",
+      "system": "raz",
+      "level": "D",
+      "number": 15,
+      "title": "Buddy the Bear",
+      "subtitle": "Reading A–Z · Level D",
+      "status": "ready",
+      "source": "Reading A–Z · Level D · Buddy the Bear；固定素材文档修订85，图005–016逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。",
+      "moduleGeneratedOn": {
+        "rg": "2026-12-20"
+      },
+      "learningTargets": [
+        {
+          "id": "old-teddy",
+          "title": "识别主角是一个旧玩具",
+          "evidence": "《Buddy the Bear》· 第3页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q01"
+          ]
+        },
+        {
+          "id": "fall-apart",
+          "title": "结合下文理解 fall apart",
+          "evidence": "《Buddy the Bear》· 第4、5、7、9页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q02"
+          ]
+        },
+        {
+          "id": "parts-order",
+          "title": "按书页顺序串联三个变化",
+          "evidence": "《Buddy the Bear》· 第5、7、9页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q03"
+          ]
+        },
+        {
+          "id": "new-one",
+          "title": "由前一句推断 a new one 的指代",
+          "evidence": "《Buddy the Bear》· 第7–8页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q04"
+          ]
+        },
+        {
+          "id": "different-look",
+          "title": "概括修补怎样改变外观",
+          "evidence": "《Buddy the Bear》· 第10–11页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q05"
+          ]
+        },
+        {
+          "id": "still-loved",
+          "title": "对比外观变化与感情不变",
+          "evidence": "《Buddy the Bear》· 第11–12页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-buddy-the-bear-q06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raz-d-because-you-recycle",
+      "system": "raz",
+      "level": "D",
+      "number": 16,
+      "title": "Because You Recycle",
+      "subtitle": "Reading A–Z · Level D",
+      "status": "ready",
+      "source": "Reading A–Z · Level D · Because You Recycle；固定素材文档修订85，图017–027逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。",
+      "moduleGeneratedOn": {
+        "rg": "2026-12-20"
+      },
+      "learningTargets": [
+        {
+          "id": "same-or-new",
+          "title": "比较回收后成为同类物品或新物品",
+          "evidence": "《Because You Recycle》· 第3–4页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q01"
+          ]
+        },
+        {
+          "id": "paper-products",
+          "title": "区分三类纸质材料在书中的用途",
+          "evidence": "《Because You Recycle》· 第5、6、11页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q02"
+          ]
+        },
+        {
+          "id": "plastic-forms",
+          "title": "区分塑料瓶和大塑料壶的用途",
+          "evidence": "《Because You Recycle》· 第8–9页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q03"
+          ]
+        },
+        {
+          "id": "steel-parts",
+          "title": "理解钢材可以变成自行车部件",
+          "evidence": "《Because You Recycle》· 第7页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q04"
+          ]
+        },
+        {
+          "id": "glass-counter",
+          "title": "辨认玻璃的回收用途",
+          "evidence": "《Because You Recycle》· 第10页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q05"
+          ]
+        },
+        {
+          "id": "you-recycle",
+          "title": "连接结尾与全文主旨",
+          "evidence": "《Because You Recycle》· 第4、12页 · 固定素材原图核对",
+          "questionIds": [
+            "raz-d-because-you-recycle-q06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go",
+      "system": "scholastic",
+      "level": 3,
+      "number": 13,
+      "title": "Get Up and Go!",
+      "subtitle": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 13",
+      "status": "ready",
+      "source": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 13 · Get Up and Go!；固定素材文档修订85，图028–029逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。",
+      "moduleGeneratedOn": {
+        "rg": "2026-12-20"
+      },
+      "learningTargets": [
+        {
+          "id": "eating-right",
+          "title": "从例子理解 eating right",
+          "evidence": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q01"
+          ]
+        },
+        {
+          "id": "relay-role",
+          "title": "抓住 last one 在接力赛中的含义",
+          "evidence": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q02"
+          ]
+        },
+        {
+          "id": "sack-movement",
+          "title": "理解套袋赛的动作与原因",
+          "evidence": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q03"
+          ]
+        },
+        {
+          "id": "tug-arms",
+          "title": "从拔河动作判断锻炼的身体部位",
+          "evidence": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q04"
+          ]
+        },
+        {
+          "id": "games-order",
+          "title": "串联 first、next 和 last 所标出的活动顺序",
+          "evidence": "《Get Up and Go!》· 卡片1/2、2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q05"
+          ]
+        },
+        {
+          "id": "week-duration",
+          "title": "区分还剩四天与总共四天",
+          "evidence": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对",
+          "questionIds": [
+            "scholastic-l3-card13-get-up-go-q06"
+          ]
+        }
+      ]
     }
   ],
   "points": [
@@ -3697,6 +3996,46 @@
       "title": "词义与原创语境选词",
       "description": "按已核对素材组织主要目标与代表性练习。",
       "evidence": "固定素材修订81，图089–094、084原图已核对；用户确认的 KET 词汇分类规则，A2 为项目分类级别；归档日期不作确认学习日；仅按新模块默认日期规则接入，无新增学习批次。"
+    },
+    {
+      "id": "scholastic-l3-card5-airport-rg",
+      "lessonId": "scholastic-l3-card5-airport",
+      "module": "rg",
+      "title": "阅读 · My Day at the Airport",
+      "description": "理解文中信息、顺序和词句之间的关系。",
+      "evidence": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 5 · My Day at the Airport；固定素材文档修订85，图001–002逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。"
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "lessonId": "scholastic-l3-card6-baseball-bubbles-boats",
+      "module": "rg",
+      "title": "阅读 · Baseball, Bubbles and Boats",
+      "description": "理解文中信息、顺序和词句之间的关系。",
+      "evidence": "Scholastic Short Reads Plus · Level 3 · Fiction · Card 6 · Baseball, Bubbles and Boats；固定素材文档修订85，图003–004逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。"
+    },
+    {
+      "id": "raz-d-buddy-the-bear-rg",
+      "lessonId": "raz-d-buddy-the-bear",
+      "module": "rg",
+      "title": "阅读 · Buddy the Bear",
+      "description": "理解文中信息、顺序和词句之间的关系。",
+      "evidence": "Reading A–Z · Level D · Buddy the Bear；固定素材文档修订85，图005–016逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。"
+    },
+    {
+      "id": "raz-d-because-you-recycle-rg",
+      "lessonId": "raz-d-because-you-recycle",
+      "module": "rg",
+      "title": "阅读 · Because You Recycle",
+      "description": "理解文中信息、顺序和词句之间的关系。",
+      "evidence": "Reading A–Z · Level D · Because You Recycle；固定素材文档修订85，图017–027逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。"
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-rg",
+      "lessonId": "scholastic-l3-card13-get-up-go",
+      "module": "rg",
+      "title": "阅读 · Get Up and Go!",
+      "description": "理解文中信息、顺序和词句之间的关系。",
+      "evidence": "Scholastic Short Reads Plus · Level 3 · Non-fiction · Card 13 · Get Up and Go!；固定素材文档修订85，图028–029逐图核对。未确认实际学习日；采用新模块默认日期，无新增学习批次。"
     }
   ],
   "questions": [
@@ -16172,6 +16511,883 @@
           "source": "原创语境示例，非官方真题"
         }
       ]
+    },
+    {
+      "id": "scholastic-l3-card5-airport-q01",
+      "pointId": "scholastic-l3-card5-airport-rg",
+      "reviewUnit": "landing",
+      "learningTargetId": "landing",
+      "type": "reading",
+      "prompt": "What is the plane doing as it comes down to the runway?",
+      "options": [
+        "Taking off",
+        "Landing",
+        "Waiting in the sky"
+      ],
+      "answer": 1,
+      "explanation": "came down 表示从空中下来；飞机正在着陆。",
+      "source": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "It came down on the runway",
+          "source": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What is the plane doing as it comes down to the runway?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "It came down on the runway"
+    },
+    {
+      "id": "scholastic-l3-card5-airport-q02",
+      "pointId": "scholastic-l3-card5-airport-rg",
+      "reviewUnit": "slows-lines-up",
+      "learningTargetId": "slows-lines-up",
+      "type": "reading",
+      "prompt": "What did the plane do after it slowed down?",
+      "options": [
+        "It went to the front of the line.",
+        "It lifted into the air.",
+        "It joined the end of the line."
+      ],
+      "answer": 2,
+      "explanation": "joined the end of the line 表示加入队伍末尾。",
+      "source": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "It slowed down. It joined the end of the line.",
+          "source": "《My Day at the Airport》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What did the plane do after it slowed down?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "It slowed down. It joined the end of the line."
+    },
+    {
+      "id": "scholastic-l3-card5-airport-q03",
+      "pointId": "scholastic-l3-card5-airport-rg",
+      "reviewUnit": "takeoff-sequence",
+      "learningTargetId": "takeoff-sequence",
+      "type": "reading",
+      "prompt": "Which happened before the plane lifted off?",
+      "options": [
+        "It went faster along the runway.",
+        "It stopped on the runway.",
+        "It came back from the sky."
+      ],
+      "answer": 0,
+      "explanation": "飞机先在跑道上加速，之后才抬升离开地面。",
+      "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Then it got faster and faster.",
+          "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which happened before the plane lifted off?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The plane moved down the runway and picked up speed. After that, it lifted into the air.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The plane moved down the runway and picked up speed. After that, it lifted into the air."
+    },
+    {
+      "id": "scholastic-l3-card5-airport-q04",
+      "pointId": "scholastic-l3-card5-airport-rg",
+      "reviewUnit": "until-gone",
+      "learningTargetId": "until-gone",
+      "type": "reading",
+      "prompt": "When did the narrator stop watching the plane?",
+      "options": [
+        "As soon as it began to move",
+        "When it was out of sight",
+        "Before it reached the runway"
+      ],
+      "answer": 1,
+      "explanation": "until 表示持续到某个时刻：看见飞机消失才停止观看。",
+      "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "I watched it until it was gone.",
+          "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "When did the narrator stop watching the plane?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "I watched it until it was gone."
+    },
+    {
+      "id": "scholastic-l3-card5-airport-q05",
+      "pointId": "scholastic-l3-card5-airport-rg",
+      "reviewUnit": "meet-them",
+      "learningTargetId": "meet-them",
+      "type": "reading",
+      "prompt": "Who does “them” refer to in the last sentence?",
+      "options": [
+        "The airport workers",
+        "The people in the line",
+        "The narrator’s auntie and uncle"
+      ],
+      "answer": 2,
+      "explanation": "前文提到姨姨和叔叔坐在飞机上；them 指这两位亲人。",
+      "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "My auntie and uncle were on that plane.",
+          "source": "《My Day at the Airport》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Who does “them” refer to in the last sentence?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "My auntie and uncle were on that plane. I will come to meet them.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "My auntie and uncle were on that plane. I will come to meet them."
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-q01",
+      "pointId": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "reviewUnit": "ricky-preference",
+      "learningTargetId": "ricky-preference",
+      "type": "reading",
+      "prompt": "What kind of bath does Ricky say is good?",
+      "options": [
+        "A bath with bubbles",
+        "A bath with no soap or bubbles",
+        "Any kind of bath"
+      ],
+      "answer": 0,
+      "explanation": "Ricky 用 only 表明，他认为只有泡泡浴好。",
+      "source": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "The only good bath is a bubble bath",
+          "source": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What kind of bath does Ricky say is good?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "The only good bath is a bubble bath"
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-q02",
+      "pointId": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "reviewUnit": "mum-prepares",
+      "learningTargetId": "mum-prepares",
+      "type": "reading",
+      "prompt": "What did Mum pour into the tub?",
+      "options": [
+        "The bath toys",
+        "The bubbles",
+        "The towels"
+      ],
+      "answer": 1,
+      "explanation": "poured 表示倒入；句中的宾语是 the bubbles。",
+      "source": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "She poured the bubbles into the tub.",
+          "source": "《Baseball, Bubbles and Boats》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What did Mum pour into the tub?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "She poured the bubbles into the tub."
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-q03",
+      "pointId": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "reviewUnit": "filled-with-bubbles",
+      "learningTargetId": "filled-with-bubbles",
+      "type": "reading",
+      "prompt": "How far did the bubbles spread before Mum turned off the water?",
+      "options": [
+        "Only around the boats",
+        "Halfway up the tub",
+        "They filled the tub."
+      ],
+      "answer": 2,
+      "explanation": "until they filled the tub 给出泡泡变大的终点，后面妈妈才关水。",
+      "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Ricky watched the bubbles get bigger and bigger until they filled the tub.",
+          "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "How far did the bubbles spread before Mum turned off the water?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Ricky watched the bubbles get bigger and bigger until they filled the tub."
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-q04",
+      "pointId": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "reviewUnit": "toys-order",
+      "learningTargetId": "toys-order",
+      "type": "reading",
+      "prompt": "What did Ricky put in before the trucks, ducks and frogs?",
+      "options": [
+        "Boats",
+        "A baseball",
+        "A bar of soap"
+      ],
+      "answer": 0,
+      "explanation": "then 把后放的玩具和先放进去的船区分开。",
+      "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Ricky put some boats into the tub. Then he put trucks, ducks, frogs and other toys into the tub.",
+          "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What did Ricky put in before the trucks, ducks and frogs?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Ricky put some boats into the tub. Then he put trucks, ducks, frogs and other toys into the tub."
+    },
+    {
+      "id": "scholastic-l3-card6-baseball-bubbles-boats-q05",
+      "pointId": "scholastic-l3-card6-baseball-bubbles-boats-rg",
+      "reviewUnit": "no-room",
+      "learningTargetId": "no-room",
+      "type": "reading",
+      "prompt": "Why does Ricky say he has no room for a bath?",
+      "options": [
+        "Mum emptied the tub.",
+        "The bubbles and toys fill the tub.",
+        "The tub is under a table."
+      ],
+      "answer": 1,
+      "explanation": "泡泡和玩具已经占满浴缸；no room 在这里指没有空位。",
+      "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "There’s no room for me to take a bath!",
+          "source": "《Baseball, Bubbles and Boats》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Why does Ricky say he has no room for a bath?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "At the end, the tub is full of bubbles and toys. Ricky looks at it and says there is no room for him.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "At the end, the tub is full of bubbles and toys. Ricky looks at it and says there is no room for him."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q01",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "old-teddy",
+      "learningTargetId": "old-teddy",
+      "type": "reading",
+      "prompt": "What is Buddy at the start of the story?",
+      "options": [
+        "A new toy rabbit",
+        "A real bear",
+        "An old teddy bear"
+      ],
+      "answer": 2,
+      "explanation": "old teddy bear 表示一只旧的玩具熊。",
+      "source": "《Buddy the Bear》· 第3页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Buddy the Bear was an old teddy bear.",
+          "source": "《Buddy the Bear》· 第3页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What is Buddy at the start of the story?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Buddy the Bear was an old teddy bear."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q02",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "fall-apart",
+      "learningTargetId": "fall-apart",
+      "type": "reading",
+      "prompt": "What does “fall apart” mean for the teddy bear in this story?",
+      "options": [
+        "Some of its parts come off.",
+        "It falls asleep.",
+        "It goes outside for a walk."
+      ],
+      "answer": 0,
+      "explanation": "从失去胳膊、耳朵和眼睛可知，这里指玩具部件逐渐脱落。",
+      "source": "《Buddy the Bear》· 第4、5、7、9页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Buddy the Bear began to fall apart.",
+          "source": "《Buddy the Bear》· 第4、5、7、9页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What does “fall apart” mean for the teddy bear in this story?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The bear begins to fall apart. Later he loses an arm, an ear and an eye.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The bear begins to fall apart. Later he loses an arm, an ear and an eye."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q03",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "parts-order",
+      "learningTargetId": "parts-order",
+      "type": "reading",
+      "prompt": "In which order did Buddy lose the three parts?",
+      "options": [
+        "Eye, ear, arm",
+        "Arm, ear, eye",
+        "Ear, arm, eye"
+      ],
+      "answer": 1,
+      "explanation": "第5、7、9页依次写到胳膊、耳朵和眼睛。",
+      "source": "《Buddy the Bear》· 第5、7、9页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "lost an arm / lost an ear / lost an eye",
+          "source": "《Buddy the Bear》· 第5、7、9页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "In which order did Buddy lose the three parts?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "First Buddy loses an arm. On a later page he loses an ear, and after that he loses an eye.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "First Buddy loses an arm. On a later page he loses an ear, and after that he loses an eye."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q04",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "new-one",
+      "learningTargetId": "new-one",
+      "type": "reading",
+      "prompt": "What did the family give Buddy on page 8?",
+      "options": [
+        "A new arm",
+        "A new bear",
+        "A new ear"
+      ],
+      "answer": 2,
+      "explanation": "one 替代上一页的 an ear；家人给 Buddy 换了一个耳朵。",
+      "source": "《Buddy the Bear》· 第7–8页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Buddy the Bear lost an ear. / We gave him a new one.",
+          "source": "《Buddy the Bear》· 第7–8页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What did the family give Buddy on page 8?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "Buddy the Bear lost an ear. We gave him a new one.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "Buddy the Bear lost an ear. We gave him a new one."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q05",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "different-look",
+      "learningTargetId": "different-look",
+      "type": "reading",
+      "prompt": "Why did Buddy look different at the end?",
+      "options": [
+        "The family replaced parts that had come off.",
+        "Buddy turned into a real bear.",
+        "The family bought a different teddy bear."
+      ],
+      "answer": 0,
+      "explanation": "第10页仍是在给同一个 Buddy 换上部件，第11页指出它的外观变了。",
+      "source": "《Buddy the Bear》· 第10–11页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Buddy the Bear looked different than before.",
+          "source": "《Buddy the Bear》· 第10–11页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Why did Buddy look different at the end?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "Buddy lost parts of his body. His family replaced the parts, and he looked different afterwards.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "Buddy lost parts of his body. His family replaced the parts, and he looked different afterwards."
+    },
+    {
+      "id": "raz-d-buddy-the-bear-q06",
+      "pointId": "raz-d-buddy-the-bear-rg",
+      "reviewUnit": "still-loved",
+      "learningTargetId": "still-loved",
+      "type": "reading",
+      "prompt": "What stayed the same after Buddy’s appearance changed?",
+      "options": [
+        "All the original parts",
+        "How much the family loved him",
+        "The way his eye looked"
+      ],
+      "answer": 1,
+      "explanation": "still 和 just as much 表明外观改变后，家人仍然同样爱 Buddy。",
+      "source": "《Buddy the Bear》· 第11–12页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "We still loved Buddy the Bear just as much.",
+          "source": "《Buddy the Bear》· 第11–12页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What stayed the same after Buddy’s appearance changed?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "We still loved Buddy the Bear just as much."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q01",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "same-or-new",
+      "learningTargetId": "same-or-new",
+      "type": "reading",
+      "prompt": "Which two results does the book describe?",
+      "options": [
+        "Always the very same kind of thing",
+        "Always a different kind of thing",
+        "Sometimes the same kind of thing, sometimes a new kind"
+      ],
+      "answer": 2,
+      "explanation": "两页都用 sometimes 限定，并列介绍两种可能。",
+      "source": "《Because You Recycle》· 第3–4页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "become the same things / become new things",
+          "source": "《Because You Recycle》· 第3–4页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which two results does the book describe?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The book says recycled things can sometimes become the same kind of thing. On another page it says they can become new things.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The book says recycled things can sometimes become the same kind of thing. On another page it says they can become new things."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q02",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "paper-products",
+      "learningTargetId": "paper-products",
+      "type": "reading",
+      "prompt": "Which pair matches a material to the product in the book?",
+      "options": [
+        "Cardboard → paper bags",
+        "Paper → kitty litter",
+        "Newspaper → toilet paper"
+      ],
+      "answer": 0,
+      "explanation": "书里把纸板和纸袋配对；报纸可变猫砂，另有纸张变卫生纸的例子。",
+      "source": "《Because You Recycle》· 第5、6、11页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Newspaper can become kitty litter. / Cardboard can become paper bags.",
+          "source": "《Because You Recycle》· 第5、6、11页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which pair matches a material to the product in the book?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The book links newspaper with kitty litter, paper with toilet paper, and cardboard with paper bags.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The book links newspaper with kitty litter, paper with toilet paper, and cardboard with paper bags."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q03",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "plastic-forms",
+      "learningTargetId": "plastic-forms",
+      "type": "reading",
+      "prompt": "In the book, which plastic item can be used to make a table?",
+      "options": [
+        "A plastic bottle",
+        "A plastic jug",
+        "A finished jacket"
+      ],
+      "answer": 1,
+      "explanation": "第9页给的是 plastic jugs → tables；塑料瓶做夹克是另一个例子。",
+      "source": "《Because You Recycle》· 第8–9页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Plastic bottles can become jackets. / Plastic jugs can become tables.",
+          "source": "《Because You Recycle》· 第8–9页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "In the book, which plastic item can be used to make a table?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Plastic bottles can become jackets. / Plastic jugs can become tables."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q04",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "steel-parts",
+      "learningTargetId": "steel-parts",
+      "type": "reading",
+      "prompt": "Which item is shown as a product made from recycled steel?",
+      "options": [
+        "A paper bag",
+        "A kitchen counter",
+        "A bicycle part"
+      ],
+      "answer": 2,
+      "explanation": "bicycle parts 是自行车零件，书中用它说明钢材可变成什么。",
+      "source": "《Because You Recycle》· 第7页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Steel can become bicycle parts.",
+          "source": "《Because You Recycle》· 第7页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which item is shown as a product made from recycled steel?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Steel can become bicycle parts."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q05",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "glass-counter",
+      "learningTargetId": "glass-counter",
+      "type": "reading",
+      "prompt": "What can glass be used to make in this example?",
+      "options": [
+        "A kitchen counter",
+        "A jacket",
+        "A bicycle part"
+      ],
+      "answer": 0,
+      "explanation": "原文用 kitchen counters 举例，指厨房台面。",
+      "source": "《Because You Recycle》· 第10页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Glass can become kitchen counters.",
+          "source": "《Because You Recycle》· 第10页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What can glass be used to make in this example?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Glass can become kitchen counters."
+    },
+    {
+      "id": "raz-d-because-you-recycle-q06",
+      "pointId": "raz-d-because-you-recycle-rg",
+      "reviewUnit": "you-recycle",
+      "learningTargetId": "you-recycle",
+      "type": "reading",
+      "prompt": "What is the main message of these pages?",
+      "options": [
+        "Every recycled object turns into a bicycle.",
+        "Recycling can give used things another use.",
+        "Only unused products can be recycled."
+      ],
+      "answer": 1,
+      "explanation": "书中列举了多种材料重新利用的例子，结尾把这些结果与回收行为联系起来。",
+      "source": "《Because You Recycle》· 第4、12页 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "All because you recycle.",
+          "source": "《Because You Recycle》· 第4、12页 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What is the main message of these pages?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The pages show old materials becoming things people can use, such as jackets, paper bags and tables. The last page says that this can happen because people recycle.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The pages show old materials becoming things people can use, such as jackets, paper bags and tables. The last page says that this can happen because people recycle."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q01",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "eating-right",
+      "learningTargetId": "eating-right",
+      "type": "reading",
+      "prompt": "How are the students eating right in this text?",
+      "options": [
+        "By eating only dessert",
+        "By not eating at school",
+        "By eating more fruits and vegetables"
+      ],
+      "answer": 2,
+      "explanation": "卡片下一句用更多水果和蔬菜具体说明 eating right。",
+      "source": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "We are eating right to keep fit.",
+          "source": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "How are the students eating right in this text?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "The students are trying to keep fit. At school, they eat a lot more fruits and vegetables.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "The students are trying to keep fit. At school, they eat a lot more fruits and vegetables."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q02",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "relay-role",
+      "learningTargetId": "relay-role",
+      "type": "reading",
+      "prompt": "In what position did the narrator run for the team in the relay?",
+      "options": [
+        "Last",
+        "First",
+        "Second"
+      ],
+      "answer": 0,
+      "explanation": "last one 指队内跑最后一棒，文中没有说队伍比赛的名次。",
+      "source": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "I was the last one to race on my team.",
+          "source": "《Get Up and Go!》· 卡片1/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "In what position did the narrator run for the team in the relay?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "I was the last one to race on my team."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q03",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "sack-movement",
+      "learningTargetId": "sack-movement",
+      "type": "reading",
+      "prompt": "How did the narrator get to the finish line with both legs in a sack?",
+      "options": [
+        "By riding in a cart",
+        "By jumping",
+        "By running normally"
+      ],
+      "answer": 1,
+      "explanation": "双腿套在袋里，原文接着说明要跳到终点。",
+      "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "I had to put both of my legs in a big sack.",
+          "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "How did the narrator get to the finish line with both legs in a sack?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "Both legs went into a big sack. With the sack on, the narrator jumped all the way to the finish line.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "Both legs went into a big sack. With the sack on, the narrator jumped all the way to the finish line."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q04",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "tug-arms",
+      "learningTargetId": "tug-arms",
+      "type": "reading",
+      "prompt": "Which part of the narrator’s body is strengthened by tugging?",
+      "options": [
+        "The feet",
+        "The neck",
+        "The arms"
+      ],
+      "answer": 2,
+      "explanation": "这里 tugging 是用手臂用力拉绳，文中说 arms 会变强。",
+      "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "All that tugging will make my arms strong.",
+          "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which part of the narrator’s body is strengthened by tugging?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "All that tugging will make my arms strong."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q05",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "games-order",
+      "learningTargetId": "games-order",
+      "type": "reading",
+      "prompt": "Which activity took place between the relay and tug-of-war?",
+      "options": [
+        "The sack race",
+        "The relay again",
+        "A swimming race"
+      ],
+      "answer": 0,
+      "explanation": "两页连起来，套袋赛在接力之后和拔河之前。",
+      "source": "《Get Up and Go!》· 卡片1/2、2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "First, we had a relay race. / The last thing we did was play tug-of-war.",
+          "source": "《Get Up and Go!》· 卡片1/2、2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "Which activity took place between the relay and tug-of-war?",
+          "source": "据原文编写的阅读练习"
+        },
+        {
+          "kind": "practice",
+          "text": "First came the relay. The sack race came next. Tug-of-war was the last game.",
+          "source": "据所核对页码改写的阅读提示"
+        }
+      ],
+      "passage": "First came the relay. The sack race came next. Tug-of-war was the last game."
+    },
+    {
+      "id": "scholastic-l3-card13-get-up-go-q06",
+      "pointId": "scholastic-l3-card13-get-up-go-rg",
+      "reviewUnit": "week-duration",
+      "learningTargetId": "week-duration",
+      "type": "reading",
+      "prompt": "What does “four more days” mean here?",
+      "options": [
+        "The week ended before these games.",
+        "There will be four days after this one.",
+        "This was the fourth and last day."
+      ],
+      "answer": 1,
+      "explanation": "more 表示从今天往后还有四天；不是在说总长四天。",
+      "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对；自编题。",
+      "references": [
+        {
+          "kind": "excerpt",
+          "text": "Get Up and Go Week goes on for four more days!",
+          "source": "《Get Up and Go!》· 卡片2/2 · 固定素材原图核对"
+        },
+        {
+          "kind": "practice",
+          "text": "What does “four more days” mean here?",
+          "source": "据原文编写的阅读练习"
+        }
+      ],
+      "passage": "Get Up and Go Week goes on for four more days!"
     }
   ]
 }
